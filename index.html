@@ -128,12 +128,12 @@ td.r,th.r{text-align:right}
 .sg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 .disc{font-size:12.5px;line-height:1.8;font-weight:600;margin-top:26px;padding-top:16px;border-top:2px solid var(--line)}
 /* modal */
-.md-w{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.md-w{position:fixed;inset:0;height:100dvh;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .md-w[hidden]{display:none}
 .scrim{position:absolute;inset:0;background:rgba(20,6,10,.6)}
 .sheet{position:relative;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border-radius:34px 34px 0 0;animation:up .28s ease-out;overflow:hidden}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sh{padding:22px 24px 6px;position:relative}
+.sh{padding:22px 24px 6px;position:relative;flex:none}
 .sh .mtt{font-weight:900;font-size:13px;letter-spacing:.12em}
 .sh .mdt{font-weight:800;font-size:20px;line-height:1.15;margin:6px 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 2px}
 .sh .dg{font-family:Antonio,'Arial Narrow',sans-serif;font-weight:200;font-size:64px;line-height:1}
@@ -142,7 +142,7 @@ td.r,th.r{text-align:right}
 .xb{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:#384704;color:#F98093;display:flex;align-items:center;justify-content:center;padding:0;line-height:0}
 .xb svg{display:block;width:18px;height:18px}
 .mb{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;padding:4px 20px 16px;flex:1}
-.mf{display:flex;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
+.mf{display:flex;flex:none;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
 .mf button{flex:1;border-radius:99px;background:#384704;color:#F4FDCE;font-weight:800;font-size:13px;padding:11px 6px}
 .mf button.sw{flex:1.5;background:#F98093;color:#384704}
 .t-teal .mf button.sw{background:#699407;color:#F4FDCE}
