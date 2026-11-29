@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>饮食与运动记录</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@100;200;300;400;700&family=Archivo+Black&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#699407;color:#384704;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.t-crimson{--bg:#384704;--fg:#F4FDCE;--mut:#b9c98a;--card:#F4FDCE;--cf:#384704;--cm:#5d6e1c;--ac:#D84A66;--line:rgba(244,253,206,.3);--num:#2a3603}
+.t-teal{--bg:#F98093;--fg:#384704;--mut:#4a5a0a;--card:#F4FDCE;--cf:#384704;--cm:#5d6e1c;--ac:#D84A66;--line:rgba(56,71,4,.3);--num:#e56a80}
+.t-peach{--bg:#699407;--fg:#F4FDCE;--mut:#d3e59a;--card:#F4FDCE;--cf:#384704;--cm:#5d6e1c;--ac:#D84A66;--line:rgba(244,253,206,.3);--num:#557a05}
+.t-nectar{--bg:#F4FDCE;--fg:#384704;--mut:#5d6e1c;--card:#E6F2B4;--cf:#384704;--cm:#5d6e1c;--ac:#D84A66;--line:rgba(56,71,4,.28);--num:#d4e3a0}
+.sec{background:var(--bg);color:var(--fg);position:relative;padding:44px 20px 76px;border-radius:0 0 40px 40px;box-shadow:0 16px 30px rgba(0,0,0,.2)}
+.sec+.sec{margin-top:-40px;padding-top:88px}
+.sec.last{border-radius:0 0 0 0;box-shadow:none;padding-bottom:40px}
+.wrap{max-width:620px;margin:0 auto}
+.hd{font-family:"Archivo Black","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:900;font-size:36px;line-height:1.08;margin:0;letter-spacing:-.01em}
+.en{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+.rule{width:96px;height:2px;background:currentColor;margin:16px 0 14px}
+.lead{font-size:14px;line-height:1.75;font-weight:600;margin:0 0 6px}
+.mut{color:var(--mut)}
+.num{font-family:Antonio,Oswald,"Arial Narrow",sans-serif;font-weight:200;line-height:.9}
+.card{background:var(--card);color:var(--cf);border-radius:22px;padding:16px 18px;margin-top:12px}
+.card .cm{color:var(--cm)}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.card p{margin:6px 0 0;font-size:14px;line-height:1.75}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 9px;border-radius:99px;background:var(--ac);color:#F4FDCE;margin-left:6px;vertical-align:2px;letter-spacing:.04em}
+.tag.n{background:#384704;color:#F4FDCE}
+.warn{color:var(--ac);font-weight:700}
+/* hero */
+.kick{font-size:12px;font-weight:800;letter-spacing:.14em}
+.title{font-family:"Archivo Black","PingFang SC","Noto Sans SC",sans-serif;font-weight:900;font-size:44px;line-height:1.05;margin:14px 0 0}
+.bignum{font-family:Antonio,Oswald,"Arial Narrow",sans-serif;font-weight:100;font-size:clamp(110px,36vw,220px);line-height:1.12;color:#F98093;margin:26px 0 0 -4px;padding:6px 0;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
+.unit{font-weight:800;font-size:12px;letter-spacing:.16em;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:28px;border-top:2px solid var(--line)}
+.stat{padding:14px 10px 0 0}
+.stat+.stat{padding-left:12px;border-left:2px solid var(--line)}
+.stat .l{font-size:11px;font-weight:800;letter-spacing:.1em}
+.stat .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:38px;line-height:1.05;margin-top:2px}
+.stat .v small{font-size:13px;font-weight:700;font-family:inherit;margin-left:3px}
+.stat .d{font-size:11.5px;line-height:1.5;color:var(--mut);margin-top:2px}
+.bar{height:6px;border-radius:9px;background:rgba(255,241,224,.25);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#F98093;border-radius:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:2px solid var(--fg);border-radius:99px;padding:3px 14px;font-weight:800;font-size:13px}
+.chip:active{background:var(--fg);color:var(--bg)}
+.notice{margin-top:16px;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.18);border-radius:14px;padding:8px 14px}
+/* date strip */
+.strip{display:flex;gap:10px;overflow-x:auto;padding:14px 20px 8px;margin:6px -20px 0;scroll-snap-type:x proximity;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.dc{flex:0 0 96px;scroll-snap-align:center;background:var(--card);color:var(--cf);border-radius:22px;padding:12px 10px 12px;text-align:left;display:flex;flex-direction:column;box-shadow:0 6px 14px rgba(56,71,4,.12);min-height:156px}
+.dc .wd{font-size:12px;font-weight:800}
+.dc .dn{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:200;font-size:52px;line-height:1}
+.dc .mo{font-size:11px;color:var(--cm);font-weight:700}
+.dc .st{margin-top:auto;font-size:11.5px;line-height:1.4;color:var(--cm);font-weight:600}
+.dc.has .st b{display:block;color:var(--ac);font-size:13px}
+.dc.tod{background:#384704;color:#F4FDCE}
+.dc.tod .mo,.dc.tod .st{color:#d3e59a}
+.dc.tod.has .st b{color:#F98093}
+.dc.fut{opacity:.5}
+.hint{font-size:12px;font-weight:700;color:var(--mut)}
+/* meals */
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mn{font-weight:900;font-size:19px}
+.me{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cm);margin-left:8px}
+.mk{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:36px;line-height:1;white-space:nowrap}
+.mk small{font-size:12px;font-family:-apple-system,"PingFang SC",sans-serif;font-weight:800;margin-left:3px}
+.md{margin:8px 0 0!important}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cp span{font-size:12px;font-weight:700;background:rgba(56,71,4,.08);border-radius:99px;padding:1px 10px}
+details{margin-top:10px}
+summary{list-style:none;font-weight:800;font-size:13px;color:var(--ac);cursor:pointer;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+details .c{display:none}
+details[open] .o{display:none}
+details[open] .c{display:inline}
+.il{list-style:none;margin:4px 0 0;padding:0;border-top:2px solid var(--cf)}
+.il li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(56,71,4,.18)}
+.il .in{font-weight:800}
+.il small{display:block;font-weight:500;color:var(--cm);font-size:12px}
+.il .ik{text-align:right;white-space:nowrap;font-weight:800}
+.sumln{font-weight:800;margin:10px 0 0;font-size:13.5px}
+.foot{font-size:12.5px;color:var(--cm);margin:4px 0 0!important}
+.total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}
+.total .l{font-weight:900;font-size:14px}
+.total .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:200;font-size:46px;line-height:1;text-align:right}
+.total .v small{font-size:13px;font-weight:700;font-family:inherit}
+.sumrow{display:grid;grid-template-columns:62px 1fr;gap:6px 10px;margin-top:8px}
+.sumrow b{font-weight:900;color:var(--ac)}
+.sumrow span{font-size:14px}
+.nt{margin-top:14px;font-size:13px;font-weight:700}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.wc{background:var(--card);color:var(--cf);border-radius:16px;padding:9px 2px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:104px}
+.wc .a{font-size:11px;font-weight:800}
+.wc .b{font-family:Antonio,sans-serif;font-weight:300;font-size:28px;line-height:1.1}
+.wc .c2{margin-top:auto;font-size:10.5px;line-height:1.35;color:var(--cm);font-weight:700;padding:0 2px}
+.wc.has{background:#384704;color:#F4FDCE}.wc.has .c2{color:#F98093}
+.wc.tod{outline:3px solid #384704;outline-offset:-3px}
+.mt2{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:700}
+.mt2 .bar{flex:1;background:rgba(56,71,4,.14);margin:0}.mt2 .bar i{background:var(--ac)}
+/* facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fact{background:var(--card);color:var(--cf);border-radius:20px;padding:14px 16px}
+.fact .l{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--cm)}
+.fact .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:34px;line-height:1.25;margin:6px 0 12px;white-space:nowrap}
+.fact .v small{font-size:13px;font-weight:700;font-family:inherit}
+.fact .d{font-size:12px;color:var(--cm);line-height:1.35}
+.fact.w{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid rgba(56,71,4,.18)}
+th{font-size:12px;color:var(--cm)}
+tr.pick td{font-weight:900;color:var(--ac)}
+td.r,th.r{text-align:right}
+.ol{list-style:none;margin:0;padding:0}
+.ol li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.ol .no{font-family:Antonio,sans-serif;font-weight:100;font-size:54px;line-height:.9;color:#F98093}
+.t-teal .ol .no{color:#699407}
+.ol b{font-weight:900}
+.ol p{margin:2px 0 0;font-size:14px}
+.mbar{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:10px;font-size:12px;font-weight:800}
+.mbar span{display:flex;align-items:center;justify-content:center;color:#F4FDCE}
+.sg{margin-top:12px;font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.sg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.disc{font-size:12.5px;line-height:1.8;font-weight:600;margin-top:26px;padding-top:16px;border-top:2px solid var(--line)}
+/* modal */
+.md-w{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.md-w[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(20,6,10,.6)}
+.sheet{position:relative;width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border-radius:34px 34px 0 0;animation:up .28s ease-out;overflow:hidden}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh{padding:22px 24px 6px;position:relative}
+.sh .mtt{font-weight:900;font-size:13px;letter-spacing:.12em}
+.sh .mdt{font-weight:800;font-size:20px;line-height:1.15;margin:6px 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 2px}
+.sh .dg{font-family:Antonio,'Arial Narrow',sans-serif;font-weight:200;font-size:64px;line-height:1}
+.sh .wk{margin-left:10px;font-size:15px;font-weight:700}
+.sh .msb{font-size:13px;font-weight:700;color:var(--mut)}
+.xb{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:#384704;color:#F98093;font-size:20px;line-height:1}
+.mb{overflow-y:auto;padding:4px 20px 16px;flex:1}
+.mf{display:flex;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
+.mf button{flex:1;border-radius:99px;background:#384704;color:#F4FDCE;font-weight:800;font-size:13px;padding:11px 6px}
+.mf button.sw{flex:1.5;background:#F98093;color:#384704}
+.t-teal .mf button.sw{background:#699407;color:#F4FDCE}
+.t-teal .mf button:not(.sw){background:#F4FDCE;color:#384704}
+.mf button:disabled{opacity:.3;cursor:not-allowed}
+.empty-r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(56,71,4,.18)}
+.empty-r b{font-weight:900}
+@media(min-width:700px){.title{font-size:60px}.hd{font-size:44px}.md-w{align-items:center}.sheet{border-radius:34px}}
+</style>
+</head>
+<body>
+
+<!-- 1 hero -->
+<header class="sec t-crimson" style="z-index:20" id="top">
+<div class="wrap">
+  <div class="kick" id="dateline"></div>
+  <h1 class="title">饮食与<br>运动记录</h1>
+  <div class="bignum" id="bn">—</div>
+  <div class="unit" id="bu">KCAL</div>
+  <div class="stats" id="stats"></div>
+  <div class="notice" id="notice" hidden></div>
+  <p class="lead" style="margin-top:20px">每天三餐热量和蛋白质、宏量营养素比例和运动消耗都记在这里，方便你随时翻看回顾。发餐食照片给我，我认菜估量后更新到对应日期。</p>
+  <div class="chips" id="nav">
+    <a class="chip" data-to="s-cal">饮食日历</a><a class="chip" data-to="s-week">本周运动</a><a class="chip" data-to="s-body">身体与目标</a><a class="chip" data-to="s-macro">营养目标</a><a class="chip" data-to="s-micro">微量元素</a><a class="chip" data-to="s-lac">乳糖不耐受补钙</a><a class="chip" data-to="s-how">怎么记录</a>
+  </div>
+</div>
+</header>
+
+<!-- 2 calendar -->
+<section class="sec t-peach" style="z-index:19" id="s-cal">
+<div class="wrap">
+  <h2 class="hd">饮食</h2><div class="en">Calendar · 日历</div>
+  <div class="rule"></div>
+  <p class="hint">左右滑动找更早的日期 · 点日期弹出当天饮食统计</p>
+</div>
+<div class="wrap"><div class="strip" id="strip"></div></div>
+</section>
+
+<!-- 3 diet detail -->
+<section class="sec t-teal" style="z-index:18" id="s-diet">
+<div class="wrap">
+  <h2 class="hd">当日饮食明细</h2><div class="en" id="dietEn">—</div>
+  <div class="rule"></div>
+  <div id="dietBody"></div>
+</div>
+</section>
+
+<!-- 4 workout -->
+<section class="sec t-nectar" style="z-index:17" id="s-week">
+<div class="wrap">
+  <h2 class="hd">运动</h2><div class="en" id="workEn">Workout</div>
+  <div class="rule"></div>
+  <div id="workBody"></div>
+  <h2 class="hd" style="font-size:28px;margin-top:34px">本周运动</h2>
+  <div class="en">11月16日（一）– 22日（日）</div>
+  <div class="rule"></div>
+  <p class="hint">点日期弹出当天运动统计</p>
+  <div class="week" id="week"></div>
+  <div class="card">
+    <h3>你的每周目标 <span class="cm" style="font-weight:600;font-size:12px">（按身体档案定）</span></h3>
+    <p>有氧 150–300 分钟中等强度（或 75–150 分钟高强度）+ 力量 2–3 次覆盖主要肌群 + 日常步数 8,000–10,000 步。目前有氧已完成 40 分钟，力量 1 次。练完把器械截图或组数发给我，我当天补进这里。</p>
+    <div class="mt2"><span style="width:92px">有氧 40 / 150 分</span><div class="bar"><i style="width:27%"></i></div></div>
+    <div class="mt2"><span style="width:92px">力量 1 / 2 次</span><div class="bar"><i style="width:50%"></i></div></div>
+    <p class="foot">有记录的日子显示消耗和项数；没记录的日子，已过去显示「未运动」，今天或未来显示「待记录」，按真实日期自动判断。</p>
+  </div>
+</div>
+</section>
+
+<!-- 5 body -->
+<section class="sec t-crimson" style="z-index:16" id="s-body">
+<div class="wrap">
+  <h2 class="hd">身体档案<br>与目标</h2><div class="en">2026年11月19日 · 你提供的数据</div>
+  <div class="rule"></div>
+  <div class="facts">
+    <div class="fact"><div class="l">身高 / 体重</div><div class="v">172<small> cm</small> · 74.5<small> kg</small></div><div class="d">149 斤 · 44 岁 · 男</div></div>
+    <div class="fact"><div class="l">BMI</div><div class="v">25.2</div><div class="d">略高于 18.5–24.9 参考范围上沿，属轻度超重区间</div></div>
+    <div class="fact"><div class="l">基础代谢 BMR</div><div class="v">≈1,605<small> kcal/天</small></div><div class="d">Mifflin-St Jeor 公式估算：躺着不动一天的消耗</div></div>
+    <div class="fact"><div class="l">维持体重约需</div><div class="v">≈2,350<small> kcal/天</small></div><div class="d">按轻—中活动量估算的每日总消耗 TDEE</div></div>
+  </div>
+  <div class="card">
+    <h3>每日总消耗对照（TDEE）</h3>
+    <table>
+      <tr><th>活动量</th><th class="r">系数</th><th class="r">kcal</th></tr>
+      <tr><td>久坐（几乎不动）</td><td class="r">×1.20</td><td class="r">≈1,925</td></tr>
+      <tr><td>轻活动（每周动 1–3 天）</td><td class="r">×1.375</td><td class="r">≈2,210</td></tr>
+      <tr><td>中活动（每周动 3–5 天）</td><td class="r">×1.55</td><td class="r">≈2,490</td></tr>
+      <tr class="pick"><td>采用值（轻—中之间）</td><td class="r">—</td><td class="r">≈2,350</td></tr>
+    </table>
+    <p>BMR 只是基础消耗，乘上活动系数才是全天总消耗。你现在有规律运动，按轻—中活动量取中间值 ≈2,350 kcal 作为维持参考；活动量变化时用上表对照。</p>
+    <p class="foot">说明：这些都是公式估算，个体误差常见 ±10% 左右。最可靠的校准办法是按目标吃 2–3 周，看体重趋势再微调。</p>
+  </div>
+  <div class="card">
+    <h3>减重目标 · 每日摄入</h3>
+    <div class="num" style="font-size:64px;margin:6px 0">≈1,900<span style="font-size:15px;font-weight:800;font-family:inherit"> kcal / 天</span></div>
+    <p>目标体重约 68 kg（136 斤），对应 BMI 22–23 的「优秀」区间（65–68 kg）。从现在的 74.5 kg 出发，需减约 6.5 kg。在维持量 2,350 kcal 基础上每天留 400–500 kcal 缺口，预计每周减 0.3–0.5 kg，大约 3–5 个月到达——这个速度不容易掉肌肉，也更容易坚持。减重期保肌肉的关键是蛋白质吃够 + 力量训练不断。</p>
+  </div>
+  <div class="card">
+    <h3>1,900 kcal 怎么分配</h3>
+    <table>
+      <tr><td>蛋白质<br><span class="cm" style="font-size:12px">保肌肉，约 1.8 g/kg 目标体重</span></td><td class="r"><b>120–140 g</b></td></tr>
+      <tr><td>脂肪<br><span class="cm" style="font-size:12px">以不饱和为主</span></td><td class="r"><b>55–65 g</b></td></tr>
+      <tr><td>　其中饱和脂肪<br><span class="cm" style="font-size:12px">控 LDL</span></td><td class="r warn">&lt;15 g</td></tr>
+      <tr><td>碳水<br><span class="cm" style="font-size:12px">优先全谷物、薯类、豆类</span></td><td class="r"><b>190–215 g</b></td></tr>
+      <tr><td>膳食纤维<br><span class="cm" style="font-size:12px">帮 LDL 往下走</span></td><td class="r"><b>30–38 g</b></td></tr>
+    </table>
+    <p>三餐大致可按早餐 ≈475、午餐 ≈665、晚餐 ≈570、加餐 ≈190 kcal 分（25% / 35% / 30% / 10%）。单餐不用纠结，看全天总量即可；午餐 ≈700 kcal 就很接近午餐 ≈665 kcal 的参考值。</p>
+  </div>
+  <div class="card">
+    <h3>每周运动目标</h3>
+    <table>
+      <tr><td>有氧（中等强度）</td><td class="r"><b>150–300 分钟</b></td></tr>
+      <tr><td>或高强度有氧</td><td class="r"><b>75–150 分钟</b></td></tr>
+      <tr><td>力量训练（覆盖主要肌群）</td><td class="r"><b>2–3 次</b></td></tr>
+      <tr><td>日常步数</td><td class="r"><b>8,000–10,000 步</b></td></tr>
+    </table>
+    <p>对照 11月19日：跑步机步行 40 分钟（心率 132，中等强度）+ 引体与卧推 1 次力量，已经是标准的一天；保持这个节奏，每周 4–5 天有有氧、力量穿插 2–3 次，就落在目标区间里。力量日之间至少隔 1 天给同一肌群恢复。</p>
+  </div>
+</div>
+</section>
+
+<!-- 6 LDL -->
+<section class="sec t-teal" style="z-index:15" id="s-ldl">
+<div class="wrap">
+  <h2 class="hd">LDL 4.43<br>饮食要点</h2><div class="en">LDL-C 4.43 mmol/L · 2026年10月</div>
+  <div class="rule"></div>
+  <p class="lead">LDL 明显偏高。饮食上证据最扎实的几件事，按重要性排：</p>
+  <ol class="ol">
+    <li><span class="no">01</span><div><b>压饱和脂肪</b><p>控制在 &lt;15 g/天（约占热量 7% 以内）。主要来源是肥肉、五花肉、黄油、奶油、椰子油、油炸食品和加工肉（香肠、培根、午餐肉）——少吃这些，比少吃鸡蛋重要得多。</p></div></li>
+    <li><span class="no">02</span><div><b>换脂肪，而不是戒脂肪</b><p>炒菜油换成橄榄油、菜籽油；每周吃 2 次深海鱼（三文鱼、鲭鱼、沙丁鱼）；坚果每天一小把（约 30 g）。用不饱和脂肪替代饱和脂肪，LDL 降得最明显。</p></div></li>
+    <li><span class="no">03</span><div><b>可溶性纤维吃够</b><p>燕麦、豆类（黑豆、鹰嘴豆、扁豆）、苹果、柑橘里的可溶性纤维能直接带走一部分胆固醇，全天纤维目标 30–38 g。早餐的全谷物、水果是好开端，午晚餐再加一份豆类或燕麦类主食就更稳。</p></div></li>
+    <li><span class="no">04</span><div><b>植物固醇</b><p>豆制品、坚果、植物油、全谷物天然含有，日常吃够上述食物即可，不必专门买补充剂。</p></div></li>
+    <li><span class="no">05</span><div><b>鸡蛋可以吃</b><p>膳食胆固醇对血 LDL 的影响远小于饱和脂肪，每天 1 个鸡蛋一般没问题；频率不高也不用刻意减。</p></div></li>
+    <li style="border-bottom:0"><span class="no">06</span><div><b>少糖少酒</b><p>含糖饮料、甜点和酒精主要推高甘油三酯，也会挤占热量缺口，减重期尽量让给正餐。</p></div></li>
+  </ol>
+  <div class="card"><p style="margin:0"><b>提醒：</b>以上是一般营养建议，不是医疗处方。LDL 4.43 是否需要药物干预，要结合复查结果和医生判断——饮食和运动是基础，但不要用它替代医生的评估。</p></div>
+</div>
+</section>
+
+<!-- 7 macro -->
+<section class="sec t-peach" style="z-index:14" id="s-macro">
+<div class="wrap">
+  <h2 class="hd">营养目标<br>比例</h2><div class="en">一般参考 · 非个人处方</div>
+  <div class="rule"></div>
+  <div class="card">
+    <h3>全天热量目标构成</h3>
+    <table>
+      <tr><td><b>蛋白质</b><br><span class="cm" style="font-size:12px">保肌肉、配合力量训练；每公斤体重约 1.2–1.6 g 起</span></td><td class="r"><b>25–30%</b></td></tr>
+      <tr><td><b>碳水化合物</b><br><span class="cm" style="font-size:12px">优先全谷物、薯类、豆类，少精制糖</span></td><td class="r"><b>40–45%</b></td></tr>
+      <tr><td><b>脂肪</b><br><span class="cm" style="font-size:12px">以不饱和脂肪为主；饱和脂肪尽量压到 &lt;7–10%</span></td><td class="r"><b>25–30%</b></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>你的实际比例 · 11月20日全天</h3>
+    <div class="mbar"><span style="width:21%;background:#384704">21%</span><span style="width:44%;background:#699407;color:#F4FDCE">44%</span><span style="width:35%;background:#F98093;color:#384704">35%</span></div>
+    <div class="sg"><span><i style="background:#384704"></i>蛋白质 ≈21%（98 g）</span><span><i style="background:#699407"></i>碳水 ≈44%（≈200 g）</span><span><i style="background:#F98093"></i>脂肪 ≈35%（≈71 g）</span></div>
+    <p>四餐合计约 1,890 kcal；碳水与脂肪克数为按各餐食物估算。蛋白质约 98 g（早餐 8 g + 午餐 52 g + 加餐 3 g + 晚餐 35 g），约 21%，低于 25–30% 目标区间，离 120 g 下限还差约 22 g；碳水约 200 g，约 44%，落在 40–45% 目标内；脂肪约 71 g，约 35%，高于 25–30% 目标，其中饱和脂肪约 28.6 g（早餐 3.6 g + 午餐 7 g + 加餐 6.5 g + 晚餐 11.5 g），明显超过 &lt;15 g 的全天目标——主要来自晚餐的奶酪三明治与沙拉、加餐的黑巧克力和午餐的牛排。</p>
+  </div>
+  <div class="card">
+    <h3>11月19日全天</h3>
+    <div class="mbar"><span style="width:28%;background:#384704">28%</span><span style="width:35%;background:#699407;color:#F4FDCE">35%</span><span style="width:37%;background:#F98093;color:#384704">37%</span></div>
+    <div class="sg"><span><i style="background:#384704"></i>蛋白质 ≈28%（186 g）</span><span><i style="background:#699407"></i>碳水 ≈35%（235 g）</span><span><i style="background:#F98093"></i>脂肪 ≈37%（112 g）</span></div>
+  </div>
+  <div class="card">
+    <h3>三餐热量分配参考（占全天）</h3>
+    <table><tr><td>早餐</td><td>午餐</td><td>晚餐</td><td>加餐</td></tr><tr><td><b>25%</b></td><td><b>35%</b></td><td><b>30%</b></td><td><b>10%</b></td></tr></table>
+    <p>换算示例：按减重目标 1,900 kcal 算，蛋白质约 120–140 g、碳水约 190–215 g、脂肪约 55–65 g（维持体重约需 2,350 kcal，见「身体档案与目标」）。你有 LDL 偏高（4.43，2026年10月）这个背景，脂肪这一块的关键不是总量，而是少饱和脂肪（压到 &lt;15 g/天，肥肉、黄油、油炸、加工肉）、多膳食纤维（每天 30–38 g，燕麦、豆类、蔬菜）——这两点对 LDL 的影响比抠总热量更直接。</p>
+  </div>
+</div>
+</section>
+
+<!-- 8 micro -->
+<section class="sec t-nectar" style="z-index:13" id="s-micro">
+<div class="wrap">
+  <h2 class="hd">要留意的<br>微量元素</h2><div class="en">结合你的体检背景与日常饮食</div>
+  <div class="rule"></div>
+  <div class="card"><h3>维生素 D<span class="tag">优先留意</span></h3><p>温尼伯冬天日照短、出门少，靠晒太阳基本补不够，是这个季节最容易缺的一项。跟骨骼、肌肉力量和免疫都有关。</p><p class="cm"><b>食物：</b>三文鱼、沙丁鱼、蛋黄、强化无乳糖牛奶 / 强化豆奶。是否需要补充剂，看血检 25-(OH)D 结果再定（你有乳糖不耐受，不用喝普通牛奶）。</p></div>
+  <div class="card"><h3>铁<span class="tag">优先留意</span></h3><p>血红蛋白 134 g/L（2026年1月）贴近下限。如果红肉吃得少、又经常捐血或出汗多，更容易往下走。缺铁的表现是容易累、运动时气短。</p><p class="cm"><b>食物：</b>瘦牛肉、动物肝脏（少量）、贝类、菠菜+维C一起吃。先查铁蛋白再决定补不补，别盲目补铁。</p></div>
+  <div class="card"><h3>Omega-3（EPA / DHA）<span class="tag n">建议补足</span></h3><p>如果平时一周吃不到 2 次鱼，大概率摄入不足。它对血脂（尤其甘油三酯）和心血管是加分项，和你控 LDL 的方向一致。</p><p class="cm"><b>食物：</b>三文鱼、鲭鱼、沙丁鱼、核桃、亚麻籽。每周 2 次深海鱼是性价比最高的做法。</p></div>
+  <div class="card"><h3>钙<span class="tag n">建议补足 · 已按乳糖不耐受调整</span></h3><p>你有乳糖不耐受，普通牛奶容易胀气、腹泻，不用硬喝牛奶补钙。乳糖不耐受不是牛奶过敏——选乳糖低 / 无乳糖的奶制品，再加上非奶类高钙食物，同样能吃够。维生素 D 不足时钙吸收也会打折，两个要一起看。</p><p class="cm"><b>食物：</b>无乳糖牛奶、无乳糖 / 希腊酸奶、硬质奶酪、石膏豆腐、带骨沙丁鱼、小白菜 / 羽衣甘蓝、强化钙豆奶。成人参考量约 1,000 mg/天。</p></div>
+  <div class="card"><h3>维生素 B12 + 叶酸<span class="tag n">留意</span></h3><p>和造血直接相关，和铁一起影响血红蛋白。B12 只在动物性食物里有，吃肉蛋少就容易低；叶酸靠绿叶菜和豆类。</p><p class="cm"><b>食物：</b>肉、蛋、无乳糖酸奶 / 奶酪（B12）；菠菜、西兰花、豆类、全谷物（叶酸）。</p></div>
+  <div class="card"><h3>镁 + 钾<span class="tag n">留意</span></h3><p>运动出汗会流失，镁不够容易抽筋、睡不好、恢复慢；钾跟血压有关，平时蔬果吃够一般不缺，怕的是加工食品多、蔬果少。</p><p class="cm"><b>食物：</b>坚果、香蕉、土豆、豆类、深绿叶菜。反过来要控的是钠：外食和加工食品的盐最容易超。</p></div>
+</div>
+</section>
+
+<!-- 9 lactose -->
+<section class="sec t-teal" style="z-index:12" id="s-lac">
+<div class="wrap">
+  <h2 class="hd">乳糖不耐受<br>也能补够钙</h2><div class="en">不用喝普通牛奶</div>
+  <div class="rule"></div>
+  <div class="card"><h3>先说清区别</h3><p>乳糖不耐受是肠道里乳糖酶不够，普通牛奶里的乳糖消化不掉，才会胀气、肠鸣、肚子咕噜、腹泻；它不是牛奶过敏，不需要把所有奶制品都戒掉，重点是避开「高乳糖」的那部分，换成你能耐受的补钙方式。</p></div>
+  <div class="card"><h3>首选无乳糖版，钙一点不少</h3><p>超市里的 Lactose-Free 无乳糖牛奶、无乳糖酸奶，钙和普通牛奶几乎一样（每 250 ml 约 300 mg），只是厂家提前把乳糖分解了，味道会稍甜一点。在加拿大很好买，Costco、Superstore、Walmart 都有。强化钙的豆奶 / 燕麦奶也可以，但一定要看标签选「Calcium-fortified」的，每 250 ml 含钙约 300 mg，喝前摇匀。</p></div>
+  <div class="card"><h3>希腊酸奶：小份量试试</h3><p>希腊酸奶经过发酵和沥干，乳糖比牛奶低很多，很多乳糖不耐受的人也能吃。想吃的话从小份量、随餐开始，要是出现明显胀气腹泻，再换成无乳糖酸奶就行。</p></div>
+  <div class="card"><h3>硬质奶酪几乎不含乳糖</h3><p>帕玛森、切达、瑞士奶酪这类熟成硬奶酪，乳糖在制作中基本被去掉了，少量配餐通常没问题，还能补钙和蛋白质。软奶酪、冰淇淋、鲜奶油乳糖较高，先少碰。</p></div>
+  <div class="card"><h3>非奶类补钙主力</h3><p>用石膏（硫酸钙）点的豆腐——买的时候看配料表写 Calcium Sulfate / 硫酸钙，半块（约 150 g）就有约 300–400 mg 钙，普通卤水豆腐钙要低得多；带骨吃的沙丁鱼罐头、三文鱼罐头，连骨一起吃钙很高；深绿叶菜选小白菜、芥蓝、羽衣甘蓝、西兰花（菠菜草酸高，钙吸收差，别把它当补钙主力）；芝麻、杏仁也能添一点，但量小、热量高，只算锦上添花。</p></div>
+  <div class="card"><h3>凑够 1,000 mg 的一天</h3>
+    <table>
+      <tr><td>早餐 · 希腊酸奶 / 无乳糖酸奶</td><td class="r">≈150 mg</td></tr>
+      <tr><td>午餐 · 石膏豆腐一份</td><td class="r">≈350 mg</td></tr>
+      <tr><td>一杯无乳糖牛奶或强化豆奶</td><td class="r">≈300 mg</td></tr>
+      <tr><td>晚餐 · 深绿叶菜 + 一小块硬奶酪</td><td class="r">≈200 mg</td></tr>
+      <tr class="pick"><td>合计</td><td class="r">≈1,000 mg</td></tr>
+    </table>
+    <p>分到三餐随饭吃，吸收比一次灌一大杯更好。</p></div>
+  <div class="card"><h3>耐受小技巧</h3><p>奶制品尽量随正餐吃、少量多次，别空腹一大杯；实在想喝普通牛奶，先从 100 ml 随餐试起。外出不方便时，乳糖酶片可以随第一口奶制品一起吃应急，但不用天天依赖它。</p></div>
+  <div class="card"><h3>钙片先别急着加</h3><p>先按上面吃法试 3–5 天，看能不能靠食物凑够。实在不够再考虑钙片，并注意你已经在补维生素 D3、且 11月19日记录里两瓶叠加接近上限——不要再自己叠一瓶「钙＋D」的复合片，要加先问药剂师，让他把你现在的 D3 总量一起算进去。</p></div>
+  <div class="card"><h3>结合 11月20日的实际记录看</h3>
+    <p>早餐（法式吐司、蓝莓、香蕉）和午餐的番茄米粉汤、甜豆、烤甜椒里，没有记录到明显的高钙食物；晚餐的奶酪三明治含奶酪，可能带一些钙，但奶酪种类和用量没记，这里不估。午餐的菲力牛排补了铁、B12 和锌，对贴近下限的血红蛋白是好事；甜豆、烤甜椒提供叶酸和维生素 C。</p>
+    <p>深海鱼（EPA / DHA）这天的餐食里没出现，不过新加的 Kirkland 鱼油（EPA 450 mg + DHA 300 mg）补上了这一项；是不是常态，等后面几天的记录攒起来再下结论。这天没有记录无乳糖奶、强化豆奶、石膏豆腐或带骨小鱼，靠食物的钙很可能离 1,000 mg 还有距离（未逐项估算），可以按上面的做法补上，不用去喝普通牛奶。</p>
+    <p>保健品方面：11月19日午餐后六种各服 1 片，叶酸与维生素 D3 有重复叠加；11月20日午餐时是 4 种——Webber Naturals 氨基葡萄糖＋软骨素、vitafusion 综合维生素软糖、Kirkland Omega-3 鱼油和锌；11月19日的甘氨酸镁、前列腺配方、B100、叶酸、单独 D3 在 11月20日没出现，待确认是否还在吃。</p>
+    <p class="foot">以上是根据你的体检背景（LDL 偏高、血红蛋白贴近下限、乳糖不耐受）和温尼伯冬季环境做的一般性提醒，不是诊断，到底缺不缺要靠血检确认。</p></div>
+  <div class="card" style="background:#384704;color:#F4FDCE"><h3>一句话记住</h3><p style="margin-top:0">你缺的不是「牛奶」，是「钙」——无乳糖奶制品＋石膏豆腐＋带骨小鱼＋深绿叶菜，完全能替代。以上是一般营养信息，不是医嘱；如果吃一点点奶制品就出现皮疹、嘴唇肿、呼吸不舒服，那不是单纯乳糖不耐受，要及时就医排查过敏。</p></div>
+</div>
+</section>
+
+<!-- 10 how -->
+<section class="sec t-peach last" style="z-index:11" id="s-how">
+<div class="wrap">
+  <h2 class="hd">怎么继续<br>记录</h2><div class="en">How to log</div>
+  <div class="rule"></div>
+  <ol class="ol">
+    <li><span class="no">01</span><div><b>吃饭</b><p>每餐拍一张照片发给我（能看出分量最好），我认菜、估热量和三大营养素，补到这一页对应日期。</p></div></li>
+    <li><span class="no">02</span><div><b>运动</b><p>练完发器械截图，或者直接说做了什么、几组几个、多少磅，我换算消耗并记进本周。</p></div></li>
+    <li><span class="no">03</span><div><b>保健品</b><p>吃了哪几种、各几片，发张瓶身照片或说一句就行，我记进当天并帮你留意重复叠加。</p></div></li>
+    <li><span class="no">04</span><div><b>同步规则</b><p>你一发新的餐食、运动或保健品记录，我第一时间就同步到这一页，不等到第二天——你打开页面看到的应该就是最新的。</p></div></li>
+    <li style="border-bottom:0"><span class="no">05</span><div><b>回顾</b><p>《我的健康记》播客里会点评前一天的饮食和运动；这一页是随时能翻的完整账本，两边对着看。</p></div></li>
+  </ol>
+  <div class="disc">本页为个人饮食与运动记录及一般健康科普，不替代医生诊疗。热量与营养素为照片 / 器械估算值，存在误差；涉及补充剂与血脂、血红蛋白的问题，请以复查结果和医生意见为准。最后更新：2026年11月20日。</div>
+</div>
+</section>
+
+<!-- modal -->
+<div class="md-w" id="mw" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet t-peach" role="dialog" aria-modal="true">
+    <div class="sh"><button class="xb" id="xb" aria-label="关闭">×</button><div class="mtt" id="mtt"></div><div class="mdt" id="mdt"></div><div class="msb" id="msb"></div></div>
+    <div class="mb" id="mb"></div>
+    <div class="mf"><button class="sw" id="sw"></button><button id="pv">← 前一日</button><button id="nx">后一日 →</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var Y=2026, WD=['周日','周一','周二','周三','周四','周五','周六'];
+function pad(n){return String(n).padStart(2,'0')}
+function mk(m,d){return Y+'-'+pad(m)+'-'+pad(d)}
+function parse(k){var a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
+function toKey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function shift(k,n){var d=parse(k);d.setDate(d.getDate()+n);return toKey(d)}
+function lab(k){var d=parse(k);return (d.getMonth()+1)+'月'+d.getDate()+'日'}
+function wd(k){return WD[parse(k).getDay()]}
+var TODAY=toKey(new Date());
+function rel(k){return k<TODAY?'past':(k>TODAY?'future':'today')}
+function f(n){return n.toLocaleString('en-US')}
+
+/* ---------- DATA ---------- */
+var K19='2026-11-19', K20='2026-11-20';
+var D={};
+D[K20]={kcal:1890,pro:98,burn:0,
+ proNote:'目标 120–140 克 · 还差约 22 克到下限',
+ burnNote:'当日未记录运动',
+ meals:[
+  {n:'早餐',en:'Breakfast',desc:'法式吐司 1 片淋糖浆、蓝莓约半杯、香蕉 1 根（补报）',kcal:365,chips:['蛋白质 ≈8 g','饱和脂肪 ≈3.6 g'],tg:'食物明细',
+   items:[['法式吐司','1 片 · 淋糖浆',230,'6'],['香蕉','1 根',105,'1.3'],['蓝莓','约半杯',30,'0.5']],
+   sum:'合计 ≈365 kcal（230 + 105 + 30）',foot:['蛋白质 ≈8 g；饱和脂肪 ≈3.6 g（主要来自法式吐司，约 3.5 g；蓝莓和香蕉很少）']},
+  {n:'午餐',en:'Lunch',desc:'番茄米粉汤 1 碗、菲力牛排约 150 g（吃了五分之三）、烤红黄甜椒约 80 g、甜豆（水煮，壳可吃）1 小碗约 120 g',kcal:700,chips:['蛋白质 ≈52 g','碳水 ≈71 g','脂肪 ≈18 g','饱和脂肪 ≈7 g','纤维 ≈9 g','钠中等'],tg:'食物明细',
+   items:[['番茄米粉汤','1 碗',330,'9'],['菲力牛排','约 150 g · 吃了五分之三',300,'36'],['甜豆','水煮 · 壳可吃 · 1 小碗约 120 g',50,'6'],['烤红黄甜椒','约 80 g',25,'1']],
+   sum:'合计 ≈700 kcal（330 + 300 + 50 + 25，四舍五入）',foot:['蛋白质 ≈52 g；碳水 ≈71 g · 脂肪 ≈18 g · 饱和脂肪 ≈7 g · 纤维 ≈9 g · 钠中等（按你报的分量与热量记）']},
+  {n:'加餐',en:'Snack · 下午',desc:'黑巧克力 90% 可可 2 块（约 20 g）、乐事香芋片（青柠味）11 片（约 20 g）',kcal:230,chips:['蛋白质 ≈3 g','碳水 ≈15 g','脂肪 ≈15 g','饱和脂肪 ≈6.5 g','纤维 ≈2 g','钠 ≈110 mg'],tg:'加餐明细',
+   items:[['黑巧克力 90% 可可','2 块 · 约 20 g',120,'2'],['乐事香芋片（青柠味）','11 片 · 约 20 g',110,'1']],
+   sum:'合计 ≈230 kcal（120 + 110）',
+   foot:['分项营养：黑巧克力：脂肪 ≈9 g（饱和脂肪 ≈5.5 g）· 碳水 ≈3 g · 纤维 ≈2 g · 蛋白质 ≈2 g；香芋片：脂肪 ≈6 g（饱和脂肪 ≈1 g）· 碳水 ≈12 g · 蛋白质 ≈1 g · 钠 ≈110 mg'],
+   warn:['这两样加餐饱和脂肪合计约 6.5 g，加上午餐约 7 g，午餐＋加餐已约 13.5 g，接近全天少于 15 g 的目标。','→ 后来晚餐又添了约 11.5 g（奶酪三明治和沙拉），全天合计约 28.6 g，超过目标将近一倍，明天优先压这两处。']},
+  {supp:1},
+  {n:'晚餐',en:'Dinner · 餐厅',desc:'沙拉半盘、烤鸡奶酪三明治 1.5 半、烤土豆角五分之一',kcal:595,chips:['蛋白质 ≈35 g','饱和脂肪 ≈11.5 g'],tg:'食物明细',
+   items:[['烤鸡奶酪三明治','烤吐司夹烤鸡和奶酪 · 吃了 1.5 半',330,'26'],['沙拉','吃了半盘',200,'7'],['烤土豆角','吃了五分之一',65,'2']],
+   sum:'合计 ≈595 kcal（330 + 200 + 65）',foot:['蛋白质 ≈35 g；饱和脂肪 ≈11.5 g（三明治约 7 g、沙拉约 4 g、土豆角约 0.5 g）']}
+ ],
+ supp:{
+  title:'保健品',en:'Supplements · 午餐时 · 各 1',desc:'氨基葡萄糖＋软骨素、vitafusion 综合维生素软糖、Kirkland Omega-3 鱼油、锌，共 4 种（后 3 种为当天新加）',
+  note:'热量可忽略不计，不计入全天摄入。',
+  items:[['氨基葡萄糖＋软骨素','Webber Naturals · 500 / 400 mg · 含维生素 D3 · 1 粒；随餐吃',0],['综合维生素软糖','vitafusion · 1 颗 · 当天新加',1],['Omega-3 鱼油','Kirkland · 1,300 mg（EPA 450 mg、DHA 300 mg）· 1 粒 · 当天新加；随餐吃',1],['锌','1 片 · 当天新加 · 品牌和剂量未见瓶身，待确认',1]],
+  tg:'服用提示',
+  notes:['这 4 种怎么看：',
+   '鱼油是这天的加分项：Kirkland 这粒 EPA 450 mg + DHA 300 mg，合计 750 mg，正好补上你平时深海鱼吃得不够的那块，对甘油三酯和控血脂方向一致。随午餐吃（有油脂）吸收更好，这个时机没问题。',
+   '综合维生素软糖注意和 11月19日的叠加逻辑一样：vitafusion 软糖通常也含维生素 D、叶酸和 B 族——它相当于把 11月19日 B100 + 叶酸 + D3 的角色合并了一部分。这天没有再单吃 B100、叶酸片和单独 D3 片，所以暂时不算重复；但氨基葡萄糖那粒本身也含 D3，两者叠加的 D 总量要以两瓶标签为准，别再额外加单独 D3 片。',
+   '→ 这天这样吃（4 种）比 11月19日的 6 种更简洁，先按瓶身核对软糖的 D 和叶酸含量。',
+   '锌单独记一下：锌和铁、钙、镁同餐时吸收会互相影响一点，偶尔同餐不用纠结；如果以后长期每天吃，尽量和甘氨酸镁错开 2 小时左右。锌也别长期超量，成人上限一般 40 mg/天，具体看你这瓶每片含量。',
+   '和 11月19日对比 · 有 5 种在 11月20日没出现：11月19日午餐后吃的甘氨酸镁、前列腺配方、B100 复合维生素 B、叶酸、单独维生素 D3，在 11月20日这份记录里都没有出现。',
+   '→ 先按「当天未记录」处理，待你确认：是还在吃、只是这天没吃，还是已经停了？确认后我再决定要不要算进当天的叠加提醒里。在你确认前，不默认它们这天也吃了。',
+   '以上是一般信息提示，不是医嘱。软糖的剂量以瓶身标签为准；锌的品牌和剂量这次没看到瓶身，先按「1 片」记着，你拍张瓶身我再补准，并帮你把 D、叶酸、锌的每日总量算清。']
+ },
+ sumRows:[['热量','四餐合计约 1,890 千卡，正好贴近减重目标 1,900 千卡。'],['蛋白质','约 98 克。日常下限 90 克——已达标；减重下限 120 克——还差约 22 克；训练日下限 120 克——还差约 22 克。'],['脂肪','饱和脂肪约 28.6 克，明显超过全天少于 15 克的目标——主要来自晚餐的奶酪三明治和沙拉（约 11.5 克）、下午加餐的黑巧克力（约 5.5 克）和午餐的牛排（约 7 克）。'],['建议','明天优先把饱和脂肪压下来，蛋白质再多补一点。']],
+ sumNote:'蛋白质三下限口径：按体重 74.5 公斤算，日常 1.2–1.6 克/公斤（下限 90 克），减重 1.6–2.0 克/公斤、训练日 1.6–2.2 克/公斤（下限均约 120 克，74.5 × 1.6 ≈ 119.2）。',
+ review:['早餐约 365 kcal（补报：法式吐司 1 片淋糖浆约 230 kcal、蓝莓约半杯约 30 kcal、香蕉 1 根约 105 kcal），午餐约 700 kcal（正好落在减重目标里午餐约 665 kcal 的参考附近），下午加餐约 230 kcal（黑巧克力 90% 可可 2 块约 120 kcal + 乐事香芋片青柠味 11 片约 110 kcal），晚餐约 595 kcal（餐厅：沙拉半盘约 200 kcal、烤鸡奶酪三明治 1.5 半约 330 kcal、烤土豆角五分之一约 65 kcal），四餐合计约 1,890 kcal，贴近减重目标 1,900 kcal。蛋白质约 98 g（早餐 ≈8 g + 午餐 ≈52 g + 加餐 ≈3 g + 晚餐 ≈35 g），午餐的菲力牛排（约 150 g）和晚餐三明治里的烤鸡是主力，但离 120–140 g 目标还差约 22 g 到下限。关键还是饱和脂肪：早餐约 3.6 g、午餐约 7 g、加餐约 6.5 g（其中黑巧克力约 5.5 g、香芋片约 1 g）、晚餐约 11.5 g（奶酪三明治约 7 g、沙拉约 4 g、土豆角约 0.5 g），全天约 28.6 g，超过 <15 g 目标将近一倍——明天优先压晚餐的奶酪 / 沙拉酱和加餐的黑巧这两处。午餐搭配本身均衡：番茄米粉汤给碳水和水分，甜豆水煮连壳吃（约 120 g）加烤甜椒（约 80 g），纤维约 9 g；加餐纤维约 2 g（来自黑巧克力）；早餐的蓝莓和香蕉也补了点纤维和钾。钠：午餐记为中等（主要来自米粉汤汤底，汤别全喝完），香芋片再加约 110 mg，晚餐餐厅菜通常偏咸，当天总量估计不低。',
+  '保健品（午餐时 4 种，各 1）：Webber Naturals 氨基葡萄糖＋软骨素照旧；新出现的 vitafusion 综合维生素软糖、Kirkland Omega-3 鱼油（EPA 450 mg + DHA 300 mg）和锌（品牌和剂量未见瓶身）都已记上。其中鱼油正好补你深海鱼吃得少的那块。11月19日的甘氨酸镁、前列腺配方、B100、叶酸、单独 D3 在 11月20日都没出现，先记为「当天未记录、待确认是否还在吃」，不默认叠加；11月19日提醒过的叶酸与 D3 叠加，这天也因此暂时不重复，但软糖本身通常也含 D 和叶酸，加上氨基葡萄糖里的 D3，总量仍要以标签为准。',
+  '前一天回顾（11月19日）：全天约 2,685 kcal（早餐 ≈550 + 午餐 ≈1,050 + 晚餐 ≈935 + 加餐 ≈150），运动分三项：跑步机步行约 245 千卡、引体向上约 30 千卡（估算）、卧推约 40 千卡（估算），合计约 315 千卡，完整明细在 11月19日运动卡片里。'],
+ work:null,
+ workMsg:'11月20日没有运动记录。练完把器械截图或组数发给我，我当天补进这里和本周进度。11月19日的运动分三项：跑步机步行约 245 千卡、引体向上约 30 千卡（估算）、卧推约 40 千卡（估算），合计约 315 千卡。'
+};
+D[K19]={kcal:2685,pro:186,burn:315,
+ proNote:'目标 120–140 克 · 已达标，超出上限约 46 克',
+ burnNote:'跑步机步行 · 引体向上 · 卧推 · 共 3 项',
+ meals:[
+  {n:'早餐',en:'Breakfast',kcal:550,chips:['蛋白质 ≈36 g']},
+  {n:'午餐',en:'Lunch',kcal:1050,chips:['蛋白质 ≈73 g','午餐后保健品 6 种各 1 片']},
+  {n:'晚餐',en:'Dinner',kcal:935,chips:['蛋白质 ≈75 g']},
+  {n:'加餐',en:'Snack',kcal:150,chips:['蛋白质 ≈2 g']},
+  {supp:1}
+ ],
+ supp:{title:'保健品',en:'Supplements · 午餐后 · 各 1 片',desc:'共 6 种',note:'热量约 0 kcal，不计入全天摄入。',
+  items:[['氨基葡萄糖＋软骨素','500/400 mg（含 D3）',0],['甘氨酸镁','200 mg',0],['前列腺配方','',0],['Jamieson B100 复合维生素 B','',0],['叶酸','1,000 微克',0],['维生素 D3','2,500 IU',0]],
+  alert:'提醒：叶酸已达补充上限（B100 通常也含叶酸，合计可能超标）；D3 两瓶都有，合计可能接近 4,000 IU 上限——已建议咨询医生 / 药剂师'},
+ sumRows:[['热量','全天约 2,685 千卡（早餐 ≈550 + 午餐 ≈1,050 + 晚餐 ≈935 + 加餐 ≈150）。'],['蛋白质','约 186 克，约占 28%。日常下限 90 克——已达标；减重下限 120 克——已达标；训练日下限 120 克——已达标；也已超过 120–140 克目标上限约 46 克。'],['脂肪','约 112 克，约占 37%；饱和脂肪约 24 克，超过全天少于 15 克的目标上限——主要是两顿红肉叠加。'],['建议','两顿红肉别叠在同一天，先把饱和脂肪压回 15 克以内。']],
+ sumNote:'11月19日补充：全天碳水约 235 克，约占 35%。这一天的完整点评在《我的健康记》播客的饮食与运动回顾里。这一天只记了每餐合计，没有逐项食物明细。',
+ work:{items:[['跑步机步行','1.84 英里（2.96 公里）· 40 分 14 秒；平均心率 132 · 跑步机实测',245],['引体向上','3 组 × 12 次 · 共 36 次 · 估算',30],['卧推','第 1 组：哑铃每手 35 磅 × 约 6 次；第 2 组：65 磅 × 9 次（器械未说明）· 估算',40]],total:315,note:'注：跑步机步行的 245 千卡为跑步机实测；引体向上与卧推的消耗为估算值。'}
+};
+
+/* ---------- RENDER ---------- */
+function mealCard(m,d){
+  if(m.supp) return suppCard(d.supp);
+  var h='<article class="card"><div class="mh"><div><span class="mn">'+m.n+'</span><span class="me">'+m.en+'</span></div><div class="mk">≈'+f(m.kcal)+'<small>kcal</small></div></div>';
+  if(m.desc) h+='<p class="md">'+m.desc+'</p>';
+  h+='<div class="cp">'+m.chips.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>';
+  if(m.warn) h+=m.warn.map(function(w){return '<p class="warn" style="font-size:13px">'+w+'</p>'}).join('');
+  if(m.items){
+    var its=m.items.slice().sort(function(a,b){return b[2]-a[2]});
+    h+='<details><summary><span class="o">'+m.tg+' ▾</span><span class="c">收起 ▴</span></summary><ul class="il">'+its.map(function(i){return '<li><span class="in">'+i[0]+'<small>'+i[1]+'</small></span><span class="ik">≈'+i[2]+' kcal<small>蛋白质 ≈'+i[3]+' g</small></span></li>'}).join('')+'</ul><p class="sumln">'+m.sum+'</p>'+m.foot.map(function(x){return '<p class="foot">'+x+'</p>'}).join('')+'</details>';
+  }
+  return h+'</article>';
+}
+function suppCard(s){
+  var h='<article class="card"><div class="mh"><div><span class="mn">'+s.title+'</span><span class="me">'+s.en+'</span></div><div class="mk">≈0<small>kcal</small></div></div><p class="md">'+s.desc+'</p><p class="foot">'+s.note+'</p>';
+  if(s.alert) h+='<p class="warn" style="font-size:13px">'+s.alert+'</p>';
+  h+='<details><summary><span class="o">服用提示 ▾</span><span class="c">收起 ▴</span></summary><ul class="il">'+s.items.map(function(i){return '<li><span class="in">'+i[0]+(i[2]?'<span class="tag">新</span>':'')+(i[1]?'<small>'+i[1]+'</small>':'')+'</span></li>'}).join('')+'</ul>';
+  if(s.notes) h+=s.notes.map(function(n,i){return '<p'+(i?'':' class="sumln"')+'>'+n+'</p>'}).join('');
+  return h+'</details></article>';
+}
+function dietHTML(k){
+  var d=D[k];
+  if(!d){
+    var r=rel(k),hint=r==='future'?'这一天还没到，到了那天吃了什么发我照片，我记到这里。':(r==='today'?'今天还没有饮食记录，吃完发我照片，我记到这里。':'这一天还没有饮食记录。如果那天吃了什么想补记，发我照片或说一句，我补到这里。');
+    return '<div class="card">'+['早餐','午餐','晚餐'].map(function(n){return '<div class="empty-r"><b>'+n+'</b><span class="cm">尚未记录 · — kcal · 蛋白质 —</span></div>'}).join('')+'<div class="total"><span class="l">当日合计</span><span class="v">—<small> kcal</small> <small>· 蛋白质 未记录</small></span></div><p class="foot">'+hint+'</p></div>';
+  }
+  var h=d.meals.map(function(m){return mealCard(m,d)}).join('');
+  h+='<div class="total"><span class="l">当日合计<br><span style="font-weight:600;font-size:12px" class="mut">早餐＋午餐＋加餐＋晚餐</span></span><span class="v">≈'+f(d.kcal)+'<small> kcal</small><br>≈'+d.pro+'<small> g 蛋白质</small></span></div>';
+  h+='<div class="card"><h3>全天小结</h3><div class="sumrow">'+d.sumRows.map(function(r){return '<b>'+r[0]+'</b><span>'+r[1]+'</span>'}).join('')+'</div><p class="foot">'+d.sumNote+'</p>';
+  if(d.review) h+='<details><summary><span class="o">全天点评 ▾</span><span class="c">收起 ▴</span></summary>'+d.review.map(function(p){return '<p>'+p+'</p>'}).join('')+'</details>';
+  return h+'</div>';
+}
+function workHTML(k){
+  var d=D[k];
+  if(d&&d.work){
+    var w=d.work;
+    return '<div class="card"><div class="mh"><span class="mn">当日运动</span><div class="mk">≈'+w.total+'<small>kcal</small></div></div><ul class="il">'+w.items.map(function(i){return '<li><span class="in">'+i[0]+'<small>'+i[1]+'</small></span><span class="ik">约 '+i[2]+' 千卡</span></li>'}).join('')+'</ul><p class="sumln">当日合计：热量约 '+w.total+' 千卡</p><p class="foot">'+w.note+'</p></div>';
+  }
+  var r=rel(k),msg;
+  if(d&&d.workMsg) msg=d.workMsg;
+  else msg=r==='future'?'还没到这一天':(r==='past'?'这一天已经过去了，当天没有运动记录，记为未运动。':'这一天还没有运动记录。');
+  return '<div class="card"><div class="mh"><span class="mn">尚未记录</span></div><p>'+msg+'</p></div>';
+}
+function statsHTML(k){
+  var d=D[k];
+  var kc=d?'≈'+f(d.kcal):'—', p=d?'≈'+d.pro:'—', b=d?(d.burn?'≈'+d.burn:'0'):'—';
+  var pct=d?Math.round(Math.min(1,d.pro/120)*100):0;
+  return '<div class="stat"><div class="l">摄入</div><div class="v">'+kc+'<small>kcal</small></div><div class="d">早餐 + 午餐 + 加餐 + 晚餐 · '+(d?'全天已记录':'未记录')+'</div></div>'+
+   '<div class="stat"><div class="l">蛋白质</div><div class="v">'+p+'<small>克</small></div><div class="d">'+(d?d.proNote+' · 完成度 '+pct+'%':'目标 120–140 克')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+   '<div class="stat"><div class="l">运动消耗</div><div class="v">'+b+'<small>kcal</small></div><div class="d">'+(d?d.burnNote:'未记录')+'</div></div>';
+}
+
+/* ---------- PAGE ---------- */
+var recorded=Object.keys(D).sort();
+var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
+var td=parse(TODAY);
+document.getElementById('dateline').textContent=td.getFullYear()+'年'+(td.getMonth()+1)+'月'+td.getDate()+'日 · 星期'+'日一二三四五六'[td.getDay()]+' · 温尼伯';
+document.getElementById('bn').textContent=D[sel]?f(D[sel].kcal):'—';
+document.getElementById('bu').textContent='KCAL · '+lab(sel)+' 摄入';
+document.getElementById('stats').innerHTML=statsHTML(sel);
+if(sel!==TODAY){var n=document.getElementById('notice');n.hidden=false;n.textContent='今天（'+lab(TODAY)+'）还没有记录，当前显示最近一天：'+lab(sel)+'。点日期条可查看其他日期。'}
+document.getElementById('dietEn').textContent=lab(sel)+' · '+wd(sel)+(sel===TODAY?' · 今天':'');
+document.getElementById('dietBody').innerHTML=dietHTML(sel);
+document.getElementById('workEn').textContent=lab(sel)+' · 当日运动';
+document.getElementById('workBody').innerHTML=workHTML(sel);
+
+// strip
+var st=document.getElementById('strip'),sh='';
+for(var i=10;i<=22;i++){
+  var k=mk(11,i),d=D[k],r=rel(k);
+  var s=d?'<b>≈'+f(d.kcal)+' kcal</b>蛋白质 ≈'+d.pro+' g<br>全天已记录':(r==='past'?'未记录':(r==='today'?'待记录':'—'));
+  sh+='<button class="dc'+(d?' has':'')+(r==='today'?' tod':'')+(r==='future'?' fut':'')+'" data-k="'+k+'"><span class="wd">'+wd(k)+(r==='today'?' · 今天':'')+'</span><span class="dn">'+i+'</span><span class="mo">11月</span><span class="st">'+s+'</span></button>';
+}
+st.innerHTML=sh;
+// week
+var wk='';
+for(var j=16;j<=22;j++){
+  var k2=mk(11,j),d2=D[k2],r2=rel(k2);
+  var c=d2&&d2.work?'≈'+d2.work.total+' kcal<br>'+d2.work.items.length+' 项运动':(r2==='past'?'未运动':'待记录');
+  wk+='<button class="wc'+(d2&&d2.work?' has':'')+(r2==='today'?' tod':'')+'" data-k="'+k2+'"><span class="a">'+wd(k2)+'</span><span class="b">'+j+'</span><span class="c2">'+(r2==='today'?'今天<br>':'')+c+'</span></button>';
+}
+document.getElementById('week').innerHTML=wk;
+
+// center today in strip
+setTimeout(function(){var t=st.querySelector('.tod');if(t)st.scrollLeft=t.offsetLeft-(st.clientWidth-t.offsetWidth)/2},60);
+
+// nav
+document.getElementById('nav').addEventListener('click',function(e){var a=e.target.closest('[data-to]');if(a){var el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* ---------- MODAL ---------- */
+var mw=document.getElementById('mw'),cur=null,view='diet';
+function openM(k,v){cur=k;view=v;mw.hidden=false;document.body.style.overflow='hidden';renderM()}
+function closeM(){mw.hidden=true;document.body.style.overflow=''}
+function renderM(){
+  var d=D[cur],r=rel(cur);
+  document.querySelector('.sheet').className='sheet '+(view==='diet'?'t-peach':'t-teal');document.getElementById('mtt').textContent=view==='diet'?'当日饮食统计':'当日运动统计';
+  document.getElementById('mdt').innerHTML=lab(cur).replace(/(\d+)/g,'<span class="dg">$1</span>')+'<span class="wk">· '+wd(cur)+(r==='today'?' · 今天':'')+'</span>';
+  var sub;
+  if(view==='diet') sub=d?'摄入 ≈'+f(d.kcal)+' kcal · 蛋白质 ≈'+d.pro+' 克':'摄入 — kcal · 蛋白质 未记录';
+  else sub=d&&d.work?'运动消耗 ≈'+d.work.total+' kcal · 共 '+d.work.items.length+' 项':'运动消耗 0 kcal · '+(r==='today'?'今日尚未记录运动':(r==='future'?'还没到这一天':'当日未记录运动'));
+  document.getElementById('msb').textContent=sub;
+  var b=document.getElementById('mb');b.innerHTML=view==='diet'?dietHTML(cur):workHTML(cur);b.scrollTop=0;
+  document.getElementById('sw').textContent=view==='diet'?(r==='today'?'查看今天运动 →':'查看当天运动 →'):(r==='today'?'查看今天的饮食 →':'查看当天饮食 →');
+  document.getElementById('nx').disabled=cur>=TODAY;
+}
+document.getElementById('strip').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)openM(b.dataset.k,'diet')});
+document.getElementById('week').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)openM(b.dataset.k,'work')});
+document.getElementById('xb').onclick=closeM;document.getElementById('scrim').onclick=closeM;
+document.getElementById('sw').onclick=function(){view=view==='diet'?'work':'diet';renderM()};
+document.getElementById('pv').onclick=function(){cur=shift(cur,-1);renderM()};
+document.getElementById('nx').onclick=function(){if(cur<TODAY){cur=shift(cur,1);renderM()}};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mw.hidden)closeM()});
+})();
+</script>
+</body>
+</html>
