@@ -535,21 +535,21 @@ document.getElementById('dietBody').innerHTML=dietHTML(sel);
 document.getElementById('workEn').textContent=lab(sel)+' · 当日运动';
 document.getElementById('workBody').innerHTML=workHTML(sel);
 
-var _td=parse(TODAY),_endDay=_td.getMonth()===10?_td.getDate():30;
-// strip
+var _start='2026-11-10',_days=Math.round((parse(TODAY)-parse(_start))/86400000);
+// strip: rolling window Nov 10 -> today, so Dec 1 (and later) gets a card
 var st=document.getElementById('strip'),sh='';
-for(var i=10;i<=_endDay;i++){
-  var k=mk(11,i),d=D[k],r=rel(k);
+for(var _n=0;_n<=_days;_n++){
+  var k=shift(_start,_n),d=D[k],r=rel(k),_kd=parse(k);
   var s=d?'<b>≈'+f(d.kcal)+' kcal</b>蛋白质 ≈'+d.pro+' g<br>全天已记录':(r==='past'?'未记录':(r==='today'?'待记录':'—'));
-  sh+='<button class="dc'+(d?' has':'')+(r==='today'?' tod':'')+(r==='future'?' fut':'')+'" data-k="'+k+'"><span class="wd">'+wd(k)+(r==='today'?' · 今天':'')+'</span><span class="dn">'+i+'</span><span class="mo">11月</span><span class="st">'+s+'</span></button>';
+  sh+='<button class="dc'+(d?' has':'')+(r==='today'?' tod':'')+(r==='future'?' fut':'')+'" data-k="'+k+'"><span class="wd">'+wd(k)+(r==='today'?' · 今天':'')+'</span><span class="dn">'+_kd.getDate()+'</span><span class="mo">'+(_kd.getMonth()+1)+'月</span><span class="st">'+s+'</span></button>';
 }
 st.innerHTML=sh;
 // week
 var wk='';
-for(var j=10;j<=_endDay;j++){
-  var k2=mk(11,j),d2=D[k2],r2=rel(k2);
+for(var _m=0;_m<=_days;_m++){
+  var k2=shift(_start,_m),d2=D[k2],r2=rel(k2),_kd2=parse(k2);
   var c=d2&&d2.work?'≈'+d2.work.total+' kcal<br>'+d2.work.items.length+' 项运动':(r2==='past'?'未运动':'待记录');
-  wk+='<button class="wc'+(d2&&d2.work?' has':'')+(r2==='today'?' tod':'')+'" data-k="'+k2+'"><span class="a">'+wd(k2)+'</span><span class="b">'+j+'</span><span class="c2">'+(r2==='today'?'今天<br>':'')+c+'</span></button>';
+  wk+='<button class="wc'+(d2&&d2.work?' has':'')+(r2==='today'?' tod':'')+'" data-k="'+k2+'"><span class="a">'+wd(k2)+'</span><span class="b">'+_kd2.getDate()+'</span><span class="c2">'+(r2==='today'?'今天<br>':'')+c+'</span></button>';
 }
 document.getElementById('week').innerHTML=wk; var _wr=document.getElementById('weekRange');if(_wr){var _t=parse(TODAY),_dw=(_t.getDay()+6)%7,_m=new Date(_t);_m.setDate(_t.getDate()-_dw);var _s=new Date(_m);_s.setDate(_m.getDate()+6);_wr.textContent=(_m.getMonth()+1)+'月'+_m.getDate()+'日（一）– '+(_s.getMonth()===_m.getMonth()?'':(_s.getMonth()+1)+'月')+_s.getDate()+'日（日）';}
 
