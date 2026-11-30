@@ -94,8 +94,8 @@ details[open] .c{display:inline}
 .sumrow span{font-size:14px}
 .nt{margin-top:14px;font-size:13px;font-weight:700}
 /* week */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.wc{background:var(--card);color:var(--cf);border-radius:16px;padding:9px 2px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:104px}
+.week{display:flex;gap:10px;overflow-x:auto;padding:14px 20px 8px;margin:6px -20px 0;scroll-snap-type:x proximity;scrollbar-width:none} .week::-webkit-scrollbar{display:none}
+.wc{flex:0 0 96px;scroll-snap-align:center;background:var(--card);color:var(--cf);border-radius:16px;padding:9px 2px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:104px}
 .wc .a{font-size:11px;font-weight:800}
 .wc .b{font-family:Antonio,sans-serif;font-weight:300;font-size:28px;line-height:1.1}
 .wc .c2{margin-top:auto;font-size:10.5px;line-height:1.35;color:var(--cm);font-weight:700;padding:0 2px}
@@ -197,7 +197,7 @@ td.r,th.r{text-align:right}
   <div class="rule"></div>
   <div id="workBody"></div>
   <h2 class="hd" style="font-size:28px;margin-top:34px">本周运动</h2>
-  <div class="en">11月16日（一）– 22日（日）</div>
+  <div class="en">11月23日（一）– 29日（日）</div>
   <div class="rule"></div>
   <p class="hint">点日期弹出当天运动统计</p>
   <div class="week" id="week"></div>
@@ -528,7 +528,7 @@ document.getElementById('workBody').innerHTML=workHTML(sel);
 
 // strip
 var st=document.getElementById('strip'),sh='';
-for(var i=10;i<=22;i++){
+for(var i=10;i<=29;i++){
   var k=mk(11,i),d=D[k],r=rel(k);
   var s=d?'<b>≈'+f(d.kcal)+' kcal</b>蛋白质 ≈'+d.pro+' g<br>全天已记录':(r==='past'?'未记录':(r==='today'?'待记录':'—'));
   sh+='<button class="dc'+(d?' has':'')+(r==='today'?' tod':'')+(r==='future'?' fut':'')+'" data-k="'+k+'"><span class="wd">'+wd(k)+(r==='today'?' · 今天':'')+'</span><span class="dn">'+i+'</span><span class="mo">11月</span><span class="st">'+s+'</span></button>';
@@ -536,7 +536,7 @@ for(var i=10;i<=22;i++){
 st.innerHTML=sh;
 // week
 var wk='';
-for(var j=16;j<=22;j++){
+for(var j=10;j<=29;j++){
   var k2=mk(11,j),d2=D[k2],r2=rel(k2);
   var c=d2&&d2.work?'≈'+d2.work.total+' kcal<br>'+d2.work.items.length+' 项运动':(r2==='past'?'未运动':'待记录');
   wk+='<button class="wc'+(d2&&d2.work?' has':'')+(r2==='today'?' tod':'')+'" data-k="'+k2+'"><span class="a">'+wd(k2)+'</span><span class="b">'+j+'</span><span class="c2">'+(r2==='today'?'今天<br>':'')+c+'</span></button>';
@@ -544,7 +544,7 @@ for(var j=16;j<=22;j++){
 document.getElementById('week').innerHTML=wk;
 
 // center today in strip
-setTimeout(function(){var t=st.querySelector('.tod');if(t)st.scrollLeft=t.offsetLeft-(st.clientWidth-t.offsetWidth)/2},60);
+setTimeout(function(){var t=st.querySelector('.tod');if(t)st.scrollLeft=t.offsetLeft-(st.clientWidth-t.offsetWidth)/2},60); setTimeout(function(){var w=document.getElementById('week'),t=w.querySelector('.tod');if(t)w.scrollLeft=t.offsetLeft-(w.clientWidth-t.offsetWidth)/2},60);
 
 // nav
 document.getElementById('nav').addEventListener('click',function(e){var a=e.target.closest('[data-to]');if(a){var el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
@@ -622,7 +622,7 @@ document.addEventListener('scroll',function(e){
   var last=t._lp;if(last===undefined)last=pos;
   var d=Math.abs(pos-last);t._lp=pos;
   _scAcc+=d;
-  while(_scAcc>=46){_scAcc-=36;_scrollTick();}
+  while(_scAcc>=46){_scAcc-=46;_scrollTick();}
 },true);
 
 /* ---------- MODAL ---------- */
