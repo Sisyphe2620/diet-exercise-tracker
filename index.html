@@ -398,7 +398,7 @@ function rel(k){return k<TODAY?'past':(k>TODAY?'future':'today')}
 function f(n){return n.toLocaleString('en-US')}
 
 /* ---------- DATA ---------- */
-var K19='2026-11-19', K20='2026-11-20', K30='2026-11-30', K1='2026-12-01';
+var K19='2026-11-19', K20='2026-11-20', K30='2026-11-30', K1='2026-12-01', K2='2026-12-02';
 var D={};
 D[K20]={kcal:1890,pro:98,burn:0,
  proNote:'目标 120–140 克 · 还差约 22 克到下限',
@@ -538,6 +538,9 @@ function statsHTML(k){
 }
 
 /* ---------- PAGE ---------- */
+D[K2]={kcal:105,pro:4,burn:0, proNote:'目标 120–140 克 · 还差约 116 克', burnNote:'暂无运动记录', meals:[
+  {n:'早餐',en:'Breakfast',desc:'全麦吐司 1 片（烤过）',kcal:105,chips:['蛋白质 ≈4 g','碳水 ≈18 g','纤维 ≈2 g'],tg:'食物明细', items:[['全麦吐司','1 片 · 约 40 g · 烤过',105,'4']], sum:'合计 ≈105 kcal',foot:['按每片约 40 g 估算：约 105 千卡、蛋白质约 4 克、碳水约 18 克、纤维约 2 克。照片里只有这一片；若还吃了别的，发我补记。']}
+], sumRows:[['热量','≈105 kcal（目标约 1,900 kcal 减重线）'],['蛋白质','≈4 克 · 还差约 116 克到 120 克下限'],['运动消耗','暂无记录'],['建议','早餐只有一片吐司，蛋白质明显不够；午餐晚餐把蛋白质补上（鸡胸、鱼、蛋、酸奶都行）。']], sumNote:'12月2日目前只记了早餐：全麦吐司 1 片约 105 千卡、蛋白质约 4 克。', review:['早餐是一片烤全麦吐司，约 105 千卡、蛋白质约 4 克。热量很轻，但蛋白质离 120 克下限还差约 116 克，今天后面两餐需要重点补蛋白质。'], workMsg:'12月2日还没有运动记录。练完把器械截图或组数发给我，我当天补进这里和本周进度。'};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
