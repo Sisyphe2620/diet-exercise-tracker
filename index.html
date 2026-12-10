@@ -36,11 +36,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .title{font-family:"Archivo Black","PingFang SC","Noto Sans SC",sans-serif;font-weight:900;font-size:44px;line-height:1.05;margin:14px 0 0}
 .bignum{font-family:Antonio,Oswald,"Arial Narrow",sans-serif;font-weight:100;font-size:clamp(110px,36vw,220px);line-height:1.12;color:#F98093;margin:26px 0 0 -4px;padding:6px 0;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
 .unit{font-weight:800;font-size:12px;letter-spacing:.16em;margin-top:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:28px;border-top:2px solid var(--line)}
-.stat{padding:14px 10px 0 0}
+.goal{font-size:12.5px;font-weight:700;color:var(--mut);margin-top:6px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--line)}
+.stat{padding:14px 10px 0 0;min-width:0}
 .stat+.stat{padding-left:12px;border-left:2px solid var(--line)}
 .stat .l{font-size:11px;font-weight:800;letter-spacing:.1em}
-.stat .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:38px;line-height:1.05;margin-top:2px}
+.stat .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:clamp(26px,9vw,38px);line-height:1.05;margin-top:2px;overflow-wrap:anywhere}
+.stat .d{overflow-wrap:anywhere}
 .stat .v small{font-size:13px;font-weight:700;font-family:inherit;margin-left:3px}
 .stat .d{font-size:11.5px;line-height:1.5;color:var(--mut);margin-top:2px}
 .bar{height:6px;border-radius:9px;background:rgba(255,241,224,.25);margin-top:8px;overflow:hidden}
@@ -83,6 +85,7 @@ details[open] .c{display:inline}
 .il .in{font-weight:800}
 .il small{display:block;font-weight:500;color:var(--cm);font-size:12px}
 .il .ik{text-align:right;white-space:nowrap;font-weight:800}
+.il .ik small.fs{white-space:normal}
 .sumln{font-weight:800;margin:10px 0 0;font-size:13.5px}
 .foot{font-size:12.5px;color:var(--cm);margin:4px 0 0!important}
 .total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}
@@ -94,8 +97,9 @@ details[open] .c{display:inline}
 .sumrow span{font-size:14px}
 .nt{margin-top:14px;font-size:13px;font-weight:700}
 /* week */
-.week{display:flex;gap:10px;overflow-x:auto;padding:14px 20px 8px;margin:6px -20px 0;scroll-snap-type:x proximity;scrollbar-width:none} .week::-webkit-scrollbar{display:none}
-.wc{flex:0 0 96px;scroll-snap-align:center;background:var(--card);color:var(--cf);border-radius:16px;padding:9px 2px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:104px}
+.week{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 8px;margin:6px -20px 0;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.week::-webkit-scrollbar{display:none}
+.wc{flex:0 0 78px;scroll-snap-align:center;background:var(--card);color:var(--cf);border-radius:16px;padding:9px 2px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:118px;box-shadow:0 6px 14px rgba(56,71,4,.10)}
 .wc .a{font-size:11px;font-weight:800}
 .wc .b{font-family:Antonio,sans-serif;font-weight:300;font-size:28px;line-height:1.1}
 .wc .c2{margin-top:auto;font-size:10.5px;line-height:1.35;color:var(--cm);font-weight:700;padding:0 2px}
@@ -104,10 +108,10 @@ details[open] .c{display:inline}
 .mt2{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:700}
 .mt2 .bar{flex:1;background:rgba(56,71,4,.14);margin:0}.mt2 .bar i{background:var(--ac)}
 /* facts */
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.fact{background:var(--card);color:var(--cf);border-radius:20px;padding:14px 16px}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.fact{background:var(--card);color:var(--cf);border-radius:20px;padding:14px 16px;min-width:0}
 .fact .l{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--cm)}
-.fact .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:34px;line-height:1.25;margin:6px 0 12px;white-space:nowrap}
+.fact .v{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:300;font-size:34px;line-height:1.25;margin:6px 0 12px;white-space:normal;overflow-wrap:anywhere}
 .fact .v small{font-size:13px;font-weight:700;font-family:inherit}
 .fact .d{font-size:12px;color:var(--cm);line-height:1.35}
 .fact.w{grid-column:1/-1}
@@ -141,8 +145,8 @@ td.r,th.r{text-align:right}
 .sh .msb{font-size:13px;font-weight:700;color:var(--mut)}
 .xb{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:#384704;color:#F98093;display:flex;align-items:center;justify-content:center;padding:0;line-height:0}
 .xb svg{display:block;width:18px;height:18px}
-.mb{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;padding:4px 20px 16px;flex:1}
-.mf{display:flex;flex:none;gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
+.mb{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 20px 16px;flex:1;min-height:0}
+.mf{display:flex;gap:8px;flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
 .mf button{flex:1;border-radius:99px;background:#384704;color:#F4FDCE;font-weight:800;font-size:13px;padding:11px 6px}
 .mf button.sw{flex:1.5;background:#F98093;color:#384704}
 .t-teal .mf button.sw{background:#699407;color:#F4FDCE}
@@ -267,7 +271,7 @@ td.r,th.r{text-align:right}
 <!-- 6 LDL -->
 <section class="sec t-teal" style="z-index:15" id="s-ldl">
 <div class="wrap">
-  <h2 class="hd">LDL 4.43<br>饮食要点</h2><div class="en">LDL-C 4.43 mmol/L · 2026年10月</div>
+  <h2 class="hd">LDL 2.73<br>饮食要点</h2><div class="en">LDL-C 2.73 mmol/L · 2026年12月复查（10月为 4.43）</div>
   <div class="rule"></div>
   <p class="lead">LDL 明显偏高。饮食上证据最扎实的几件事，按重要性排：</p>
   <ol class="ol">
@@ -278,7 +282,7 @@ td.r,th.r{text-align:right}
     <li><span class="no">05</span><div><b>鸡蛋可以吃</b><p>膳食胆固醇对血 LDL 的影响远小于饱和脂肪，每天 1 个鸡蛋一般没问题；频率不高也不用刻意减。</p></div></li>
     <li style="border-bottom:0"><span class="no">06</span><div><b>少糖少酒</b><p>含糖饮料、甜点和酒精主要推高甘油三酯，也会挤占热量缺口，减重期尽量让给正餐。</p></div></li>
   </ol>
-  <div class="card"><p style="margin:0"><b>提醒：</b>以上是一般营养建议，不是医疗处方。LDL 4.43 是否需要药物干预，要结合复查结果和医生判断——饮食和运动是基础，但不要用它替代医生的评估。</p></div>
+  <div class="card"><p style="margin:0"><b>提醒：</b>以上是一般营养建议，不是医疗处方。LDL 已由 10 月的 4.43 降至 12 月复查的 2.73 mmol/L；是否需要药物干预仍要结合医生判断——饮食和运动是基础，但不要用它替代医生的评估。</p></div>
 </div>
 </section>
 
@@ -309,7 +313,7 @@ td.r,th.r{text-align:right}
   <div class="card">
     <h3>三餐热量分配参考（占全天）</h3>
     <table><tr><td>早餐</td><td>午餐</td><td>晚餐</td><td>加餐</td></tr><tr><td><b>25%</b></td><td><b>35%</b></td><td><b>30%</b></td><td><b>10%</b></td></tr></table>
-    <p>换算示例：按减重目标 1,860 kcal 算，蛋白质约 115–140 g、碳水约 180–210 g、脂肪约 55–65 g（维持体重约需 2,310 kcal，见「身体档案与目标」）。你有 LDL 偏高（4.43，2026年10月）这个背景，脂肪这一块的关键不是总量，而是少饱和脂肪（压到 &lt;15 g/天，肥肉、黄油、油炸、加工肉）、多膳食纤维（每天 30–38 g，燕麦、豆类、蔬菜）——这两点对 LDL 的影响比抠总热量更直接。</p>
+    <p>换算示例：按减重目标 1,860 kcal 算，蛋白质约 115–140 g、碳水约 180–210 g、脂肪约 55–65 g（维持体重约需 2,310 kcal，见「身体档案与目标」）。你的 LDL 已由 2026 年 10 月的 4.43 降至 12 月复查的 2.73 mmol/L，脂肪这一块的关键不是总量，而是少饱和脂肪（压到 &lt;15 g/天，肥肉、黄油、油炸、加工肉）、多膳食纤维（每天 30–38 g，燕麦、豆类、蔬菜）——这两点对 LDL 的影响比抠总热量更直接。</p>
   </div>
 </div>
 </section>
@@ -515,7 +519,7 @@ function dietHTML(k){
     return '<div class="card">'+['早餐','午餐','晚餐'].map(function(n){return '<div class="empty-r"><b>'+n+'</b><span class="cm">尚未记录 · — kcal · 蛋白质 —</span></div>'}).join('')+'<div class="total"><span class="l">当日合计</span><span class="v">—<small> kcal</small> <small>· 蛋白质 未记录</small></span></div><p class="foot">'+hint+'</p></div>';
   }
   var h=d.meals.map(function(m){return mealCard(m,d)}).join('');
-  h+='<div class="total"><span class="l">当日合计<br><span style="font-weight:600;font-size:12px" class="mut">早餐＋午餐＋加餐＋晚餐</span></span><span class="v">≈'+f(d.kcal)+'<small> kcal</small><br>≈'+d.pro+'<small> g 蛋白质</small></span></div>';
+  h+='<div class="total"><span class="l">当日合计<br><span style="font-weight:600;font-size:12px" class="mut">'+(d.status?d.status:'早餐＋午餐＋加餐＋晚餐')+'</span></span><span class="v">≈'+f(d.kcal)+'<small> kcal</small><br>≈'+d.pro+'<small> g 蛋白质</small></span></div>';
   h+='<div class="card"><h3>全天小结</h3><div class="sumrow">'+d.sumRows.map(function(r){return '<b>'+r[0]+'</b><span>'+r[1]+'</span>'}).join('')+'</div><p class="foot">'+d.sumNote+'</p>';
   if(d.review) h+='<details><summary><span class="o">全天点评 ▾</span><span class="c">收起 ▴</span></summary>'+d.review.map(function(p){return '<p>'+p+'</p>'}).join('')+'</details>';
   return h+'</div>';
@@ -535,7 +539,7 @@ function statsHTML(k){
   var d=D[k];
   var kc=d?'≈'+f(d.kcal):'—', p=d?'≈'+d.pro:'—', b=d?(d.burn?'≈'+d.burn:'0'):'—';
   var pct=d?Math.round(Math.min(1,d.pro/115)*100):0;
-  return '<div class="stat"><div class="l">摄入</div><div class="v">'+kc+'<small>kcal</small></div><div class="d">早餐 + 午餐 + 加餐 + 晚餐 · '+(d?'全天已记录':'未记录')+'</div></div>'+
+  return '<div class="stat"><div class="l">摄入</div><div class="v">'+kc+'<small>kcal</small></div><div class="d">'+(d?(d.status?d.status:'早餐 + 午餐 + 加餐 + 晚餐 · 全天已记录'):'未记录')+'</div></div>'+
    '<div class="stat"><div class="l">蛋白质</div><div class="v">'+p+'<small>克</small></div><div class="d">'+(d?d.proNote+' · 完成度 '+pct+'%':'目标 115–140 克')+'</div><div class="d" style="margin-top:2px">日常 85–115 克 · 力量训练日 115–160 克</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
    '<div class="stat"><div class="l">运动消耗</div><div class="v">'+b+'<small>kcal</small></div><div class="d">'+(d?d.burnNote:'未记录')+'</div></div>';
 }
@@ -589,7 +593,7 @@ D[DEC[7]]={kcal:2753,pro:182,burn:0, proNote:'目标 115–140 克 · 已达标'
    items:[['藜麦饭','1 份（饭盒）',265,'7','脂肪 ≈4 g（饱和 ≈0.5 · 不饱和 ≈3.5）'],['肉末','约 170 g（估算）',400,'32','脂肪 ≈27 g（饱和 ≈9.5 · 不饱和 ≈17.5）'],['沙拉','生菜约 80 g · 含少量酱汁（估算）',55,'2','脂肪 ≈4 g（饱和 ≈0.5 · 不饱和 ≈3.5）'],['烤鸡腿','1 个 · 去皮吃',133,'18','脂肪 ≈5.5 g（饱和 ≈1.5 · 不饱和 ≈4）']],
    sum:'合计 ≈853 kcal（265 + 400 + 55 + 133）',foot:['蛋白质 ≈59 g；饱和脂肪 ≈12 g（主要来自肉末）']}
  ], sumRows:[['热量','≈2,753 kcal（比减脂目标 1,860 高约 890）'],['蛋白质','≈182 g（目标 115–140 g，已达标）'],['饱和脂肪','≈26.5 g（计划 ≤15 g，超标）']], sumNote:'12 月 7 日全天已记录；数字为估算。', review:['全天约 2,753 kcal，比减脂目标高约 890，蛋白质 182 g 达标有余。饱和脂肪约 26.5 g 超过 15 g 计划，主要来自晚餐肉末（约 9.5 g）和午餐三文鱼（约 5 g）。明天优先压肉末和主食分量，蛋白质保持 115 g 以上即可。']};
-D[DEC[8]]={kcal:2278,pro:170,burn:199, proNote:'目标 115–140 克 · 已达标', burnNote:'跑步机步行 31 分钟 · 约 199 千卡', meals:[
+D[DEC[8]]={kcal:2383,pro:171,burn:199, proNote:'目标 115–140 克 · 已达标', burnNote:'跑步机步行 31 分钟 · 约 199 千卡', meals:[
   {n:'早餐',en:'Breakfast',desc:'Skyr 酸奶碗（两勺酸奶＋大麻籽/奇亚籽/可可碎＋花生）、水煮蛋 1 个',kcal:299,chips:['蛋白质 ≈24 g','饱和脂肪 ≈3.1 g'],tg:'食物明细',
    items:[['Skyr 0% 酸奶','两勺 · 约 120 g（未称重，估算；标签每 115 g 为 70 kcal / 蛋白质 11 g）',73,'11','脂肪 ≈0 g'],['籽仁','大麻籽、奇亚籽、可可碎 · 约 15 g',80,'4','脂肪 ≈6 g（饱和 ≈0.7 · 不饱和 ≈5.3）'],['花生','约 12 半颗 · 全部吃完',68,'3','脂肪 ≈6 g（饱和 ≈0.8 · 不饱和 ≈5.2）'],['水煮蛋','1 个',78,'6','脂肪 ≈5.3 g（饱和 ≈1.6 · 不饱和 ≈3.7）']],
    sum:'合计 ≈299 kcal（73 + 80 + 68 + 78）',foot:['蛋白质 ≈24 g；饱和脂肪 ≈3.1 g；照片中的咖啡不是本人的，未计']},
@@ -599,8 +603,38 @@ D[DEC[8]]={kcal:2278,pro:170,burn:199, proNote:'目标 115–140 克 · 已达�
   {supp:1},
   {n:'晚餐',en:'Dinner',desc:'杂粮饭、鸡腿 3 个去皮、水果沙拉三分之一，全部吃完',kcal:769,chips:['蛋白质 ≈62 g','饱和脂肪 ≈5 g'],tg:'食物明细',
    items:[['杂粮饭','大米＋糙米＋钢切燕麦 · 1 份',265,'6','脂肪 ≈3 g（饱和 ≈0.5 · 不饱和 ≈2.5）'],['鸡腿','3 个 · 去皮吃',399,'54','脂肪 ≈16.5 g（饱和 ≈4.5 · 不饱和 ≈12）'],['水果沙拉','生菜＋苹果＋猕猴桃＋油醋汁 · 约三分之一',105,'2','脂肪 ≈1 g（饱和 ≈0.1 · 不饱和 ≈0.9）']],
-   sum:'合计 ≈769 kcal（265 + 399 + 105）',foot:['蛋白质 ≈62 g；饱和脂肪 ≈5 g']}
- ], supp:{title:'保健品',en:'Supplements · 各 1',desc:'Vitafusion MultiVites 复合维生素软糖、Webber Naturals Super Prostate，共 2 种',note:'热量约 0 kcal，不计入全天摄入（复合维生素软糖 1 粒约 7 kcal 糖分，未计入）。',items:[['复合维生素软糖','Vitafusion MultiVites · 1 粒',0],['Super Prostate','Webber Naturals · 1 粒',0]],tg:'服用提示',notes:['今天没吃 B100 和叶酸片，没有叶酸叠加问题。']}, sumRows:[['热量','≈2,278 kcal（比减脂目标 1,860 高约 420）'],['蛋白质','≈170 g（目标 115–140 g，已达标）'],['饱和脂肪','≈23 g（计划 ≤15 g，超标）'],['运动消耗','≈199 kcal（跑步机实测）· 净摄入约 2,079']], sumNote:'12 月 8 日全天已记录；数字为估算。', review:['全天约 2,278 kcal，比减脂目标高约 420，蛋白质 170 g 达标有余。饱和脂肪约 23 g 超过 15 g 计划，主要来自午餐牛排（约 14 g）。明天是力量日，按纠偏菜单走（鸡胸扁豆＋白鱼豆腐），避开牛排和肉末；有氧还差 9 分钟，力量后散步 15 分钟或周六补上。'], work:{items:[['跑步机步行','1.51 英里（2.43 公里）· 31 分 15 秒；平均配速 20:43 /英里 · 跑步机实测',199]],total:199,note:'注：199 千卡为跑步机实测；平均心率未记录（屏幕显示 0）。本周有氧已完成 31/150 分钟。'}};
+   sum:'合计 ≈769 kcal（265 + 399 + 105）',foot:['蛋白质 ≈62 g；饱和脂肪 ≈5 g']},
+  {n:'加餐',en:'Snack · 晚上',desc:'香蕉 1 根',kcal:105,chips:['蛋白质 ≈1 g','碳水 ≈27 g','钾 ≈420 mg'],tg:'食物明细', items:[['香蕉','1 根 · 约 120 g',105,'1','脂肪 ≈0.4 g（饱和 ≈0.1 · 不饱和 ≈0.3）']], sum:'合计 ≈105 kcal',foot:['12月8日晚照片中的香蕉，按12月9日确认的餐食照片规则记为已吃完']}
+ ], supp:{title:'保健品',en:'Supplements · 各 1',desc:'Vitafusion MultiVites 复合维生素软糖、Webber Naturals Super Prostate，共 2 种',note:'热量约 0 kcal，不计入全天摄入（复合维生素软糖 1 粒约 7 kcal 糖分，未计入）。',items:[['复合维生素软糖','Vitafusion MultiVites · 1 粒',0],['Super Prostate','Webber Naturals · 1 粒',0]],tg:'服用提示',notes:['今天没吃 B100 和叶酸片，没有叶酸叠加问题。']}, sumRows:[['热量','≈2,383 kcal（比减脂目标 1,860 高约 523）'],['蛋白质','≈171 g（目标 115–140 g，已达标）'],['饱和脂肪','≈23 g（计划 ≤15 g，超标）'],['运动消耗','≈199 kcal（跑步机实测）· 净摄入约 2,184']], sumNote:'12 月 8 日全天已记录（含晚加餐香蕉 1 根）；数字为估算。', review:['全天约 2,383 kcal（含晚加餐香蕉 1 根约 105 kcal），比减脂目标高约 523，蛋白质 171 g 达标有余。饱和脂肪约 23 g 超过 15 g 计划，主要来自午餐牛排（约 14 g）。明天是力量日，按纠偏菜单走（鸡胸扁豆＋白鱼豆腐），避开牛排和肉末；有氧还差 9 分钟，力量后散步 15 分钟或周六补上。'], work:{items:[['跑步机步行','1.51 英里（2.43 公里）· 31 分 15 秒；平均配速 20:43 /英里 · 跑步机实测',199]],total:199,note:'注：199 千卡为跑步机实测；平均心率未记录（屏幕显示 0）。本周有氧已完成 31/150 分钟。'}};
+D[DEC[9]]={kcal:2508,pro:182,burn:0, status:'午餐、晚餐、蛋白粉、苹果已记 · 早餐待确认', proNote:'力量日目标 115–160 克 · 略超上限', burnNote:'运动待报告', workMsg:'今天是分支 B 力量第 1 次（室内引体＋卧推）；力量组数与补走 15 分钟待报告，练完发组数、走完报时长后补记。本周有氧已记 31/150 分钟。', meals:[
+  {n:'午餐',en:'Lunch',desc:'杂粮饭、芝士牛排 1 块、番茄炒蛋五分之三、猕猴桃三分之二',kcal:1140,chips:['蛋白质 ≈71 g','饱和脂肪 ≈17 g'],tg:'食物明细',
+   items:[['杂粮饭','大米＋糙米＋钢切燕麦 · 1 碗',265,'6','脂肪 ≈3 g（饱和 ≈0.5 · 不饱和 ≈2.5）'],['芝士牛排','1 块 · 牛排约 150 g＋芝士约 30 g（标签每 30 g 为 100 kcal / 蛋白质 8 g / 脂肪 7 g，饱和 5 g）',470,'47','脂肪 ≈26 g（饱和 ≈13 · 不饱和 ≈13）'],['番茄炒蛋','整碗的五分之三 · 整碗暂估约 600 kcal',360,'17','脂肪 ≈22 g（饱和 ≈4 · 不饱和 ≈18）'],['猕猴桃','三分之二',45,'1','脂肪 ≈0.4 g（饱和 ≈0 · 不饱和 ≈0.4）']],
+   sum:'合计 ≈1,140 kcal（265 + 470 + 360 + 45）',foot:['蛋白质 ≈71 g；饱和脂肪 ≈17 g（芝士牛排是大头）；另一块牛排留晚餐']},
+  {n:'加餐',en:'Snack · 下午',desc:'蛋白粉 1 勺',kcal:160,chips:['蛋白质 30 g（标签值）'],tg:'食物明细',
+   items:[['蛋白粉','1 勺 · 标签值 160 kcal / 蛋白质 30 g',160,'30','脂肪 ≈2 g（饱和 ≈1 · 不饱和 ≈1）']],
+   sum:'合计 ≈160 kcal',foot:['下午带去喝的蛋白粉，按标签值记']},
+  {supp:1},
+  {n:'晚餐',en:'Dinner',desc:'芝士牛排 1 块、杂粮饭、鸡腿 1 个去皮、番茄（不带汤）',kcal:1018,chips:['蛋白质 ≈79 g','饱和脂肪 ≈17 g'],tg:'食物明细',
+   items:[['芝士牛排','午餐留下的 1 块 · 牛排约 150 g＋芝士约 30 g',470,'47','脂肪 ≈26 g（饱和 ≈13 · 不饱和 ≈13）'],['杂粮饭','大米＋糙米＋钢切燕麦 · 1 份',265,'6','脂肪 ≈3 g（饱和 ≈0.5 · 不饱和 ≈2.5）'],['鸡腿','1 个 · 去皮吃',133,'18','脂肪 ≈5.5 g（饱和 ≈1.5 · 不饱和 ≈4）'],['番茄炒蛋（余量）','晚餐的番茄 · 不带汤',150,'8','脂肪 ≈6 g（饱和 ≈1 · 不饱和 ≈5）']],
+   sum:'合计 ≈1,018 kcal（470 + 265 + 133 + 150）',foot:['蛋白质 ≈79 g；饱和脂肪 ≈17 g']},
+  {n:'加餐',en:'Snack',desc:'苹果 2 个',kcal:190,chips:['蛋白质 ≈2 g'],tg:'食物明细',
+   items:[['苹果','2 个 · 中等大小',190,'2','脂肪 ≈0.6 g（饱和 ≈0.1 · 不饱和 ≈0.5）']],
+   sum:'合计 ≈190 kcal（95 × 2）',foot:['蛋白质 ≈2 g']}
+ ], supp:{title:'保健品',en:'Supplements',desc:'甘氨酸镁、鱼油 Omega-3、锌（半片），共 3 种',note:'热量约 0 kcal，不计入全天摄入。',items:[['甘氨酸镁','200 mg · 1 粒',0],['鱼油 Omega-3','1300 mg · 1 粒',0],['锌','半片 · 每片剂量待确认',0]],tg:'服用提示',notes:['今天没吃 B100 和叶酸片，没有叶酸叠加问题。','锌片每片毫克数待确认（标签上有就补记）。']}, sumRows:[['热量','≈2,508 kcal（比维持线约 2,310 高约 200；比减脂目标 1,860 高约 648）'],['蛋白质','≈182 g（力量日区间 115–160 g，略超上限）'],['饱和脂肪','≈35 g（计划 ≤15 g，两顿芝士牛排是大头）'],['运动消耗','待报告（力量组数、补走 15 分钟）']], sumNote:'12 月 9 日午餐、晚餐、下午蛋白粉、苹果和保健品已记录；早餐待确认（是否没吃）。数字为估算。', review:['午餐约 1,140 kcal、晚餐约 1,018 kcal、下午蛋白粉 160 kcal、苹果 2 个 190 kcal，目前约 2,508 kcal、蛋白质约 182 g，高于维持线约 200。饱和脂肪约 35 g 主要来自两顿芝士牛排；明天按纠偏菜单（虾＋扁豆、三文鱼或白鱼＋豆腐）把饱和脂肪压回约 9 g，不用补偿式少吃。早餐是否没吃、力量组数、补走 15 分钟待报告后补记。']};
+D[DEC[10]]={kcal:2440,pro:197,burn:0, status:'早餐、蛋白粉、午餐、晚餐已记 · 肉饼种类/重量、晚餐是否全吃完、步行与保健品待确认', proNote:'目标 115–140 克 · 已达标（略超上限）', burnNote:'步行 35 分钟待报告', workMsg:'今天是分支 B 步行日（35 分钟）；步行时长待报告，走完报时长后补记。本周有氧已记 31/150 分钟（周三补走未报告，按未补算，周六改 49 分钟）。', meals:[
+  {n:'早餐',en:'Breakfast',desc:'黑麦面包 2 片量、肉饼 2 块',kcal:440,chips:['蛋白质 ≈31 g','饱和脂肪 ≈7 g'],tg:'食物明细',
+   items:[['黑麦面包','2 片量 · 76 g（标签值 190 kcal / 蛋白质 7 g）',190,'7','脂肪 ≈1 g（饱和 ≈0 · 不饱和 ≈1）'],['肉饼','2 块 · 合计约 100 g（种类与重量待确认，暂按熟牛肉饼估算）',250,'24','脂肪 ≈17 g（饱和 ≈7 · 不饱和 ≈10）']],
+   sum:'合计 ≈440 kcal（190 + 250）',foot:['蛋白质 ≈31 g；饱和脂肪 ≈7 g；肉饼种类/重量待确认，确认后微调']},
+  {n:'加餐',en:'Snack',desc:'蛋白粉 1 勺',kcal:160,chips:['蛋白质 30 g（标签值）'],tg:'食物明细',
+   items:[['蛋白粉','1 勺 · 与 12 月 9 日相同，按标签值 160 kcal / 蛋白质 30 g',160,'30','脂肪 ≈2 g（饱和 ≈1 · 不饱和 ≈1）']],
+   sum:'合计 ≈160 kcal',foot:['蛋白质 30 g（标签值）']},
+  {n:'午餐',en:'Lunch',desc:'杂粮饭、苹果紫甘蓝沙拉四分之一、鸡腿 4 个去皮、蒸牛肉生菜三分之二',kcal:1357,chips:['蛋白质 ≈124 g','饱和脂肪 ≈18 g'],tg:'食物明细',
+   items:[['杂粮饭','大米＋糙米＋钢切燕麦 · 1 碗',265,'6','脂肪 ≈3 g（饱和 ≈0.5 · 不饱和 ≈2.5）'],['苹果紫甘蓝沙拉','整盘的四分之一（含芝麻和黑醋汁，估算）',65,'1','脂肪 ≈2 g（饱和 ≈0.3 · 不饱和 ≈1.7）'],['鸡腿','4 个 · 去皮吃（每个约 133 kcal / 蛋白质 18 g）',532,'72','脂肪 ≈22 g（饱和 ≈6 · 不饱和 ≈16）'],['蒸牛肉生菜','整盘的三分之二 · 牛肉带肥（整盘暂估约 740 kcal）',495,'45','脂肪 ≈32 g（饱和 ≈11 · 不饱和 ≈21）']],
+   sum:'合计 ≈1,357 kcal（265 + 65 + 532 + 495）',foot:['蛋白质 ≈124 g；饱和脂肪 ≈18 g（带肥牛肉是大头）']},
+  {n:'晚餐',en:'Dinner',desc:'杂粮饭、花生约 10 颗、核桃约 15 克、苹果紫甘蓝沙拉',kcal:483,chips:['蛋白质 ≈12 g','饱和脂肪 ≈3 g'],tg:'食物明细',
+   items:[['杂粮饭','大米＋糙米＋钢切燕麦 · 1 份（份量略小于午餐，估算）',230,'5','脂肪 ≈2.5 g（饱和 ≈0.4 · 不饱和 ≈2.1）'],['花生','约 10 颗',85,'4','脂肪 ≈7 g（饱和 ≈1 · 不饱和 ≈6）'],['核桃','约 15 g',98,'2','脂肪 ≈10 g（饱和 ≈1 · 不饱和 ≈9）'],['苹果紫甘蓝沙拉','1 份（含芝麻和黑醋汁，估算）',70,'1','脂肪 ≈2 g（饱和 ≈0.3 · 不饱和 ≈1.7）']],
+   sum:'合计 ≈483 kcal（230 + 85 + 98 + 70）',foot:['蛋白质 ≈12 g；是否全部吃完、沙拉是否午餐剩余都归本人，待确认']}
+ ], sumRows:[['热量','≈2,440 kcal（比维持线约 2,310 高约 130；比减脂目标 1,860 高约 580）'],['蛋白质','≈197 g（目标 115–140 g，略超上限）'],['饱和脂肪','≈29 g（计划 ≤15 g，午餐带肥牛肉和早餐肉饼是大头）'],['运动消耗','待报告（步行 35 分钟）']], sumNote:'12 月 10 日早餐、蛋白粉、午餐和晚餐已记录；肉饼种类/重量、晚餐是否全吃完、步行和保健品待确认。蛋白质总数已按各餐重算（31+30+124+12=197）。数字为估算。', review:['全天约 2,440 kcal、蛋白质约 197 g，比维持线高约 130，蛋白质充足。午餐约 1,357 kcal 是今天的大头，饱和脂肪约 29 g 主要来自带肥牛肉和肉饼；明天周五力量日按约 1,830 kcal / 饱和脂肪约 10 g 的菜单压回来，不用补偿式少吃。LDL 复查 2.73 mmol/L（上周抽血，12 月 10 日报告），较 10 月 4.43 明显下降；稳住的关键是饱和脂肪别连续多日超标。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
@@ -620,7 +654,7 @@ var _start='2026-11-10',_days=Math.round((parse(TODAY)-parse(_start))/86400000);
 var st=document.getElementById('strip'),sh='';
 for(var _n=0;_n<=_days;_n++){
   var k=shift(_start,_n),d=D[k],r=rel(k),_kd=parse(k);
-  var s=d?'<b>≈'+f(d.kcal)+' kcal</b>蛋白质 ≈'+d.pro+' g<br>'+((d.meals&&d.meals.length)?'全天已记录':'饮食待记'):(r==='past'?'未记录':(r==='today'?'待记录':'—'));
+  var s=d?'<b>≈'+f(d.kcal)+' kcal</b>蛋白质 ≈'+d.pro+' g<br>'+(d.status||(d.meals&&d.meals.length?'全天已记录':'饮食待记')):(r==='past'?'未记录':(r==='today'?'待记录':'—'));
   sh+='<button class="dc'+(d?' has':'')+(r==='today'?' tod':'')+(r==='future'?' fut':'')+'" data-k="'+k+'"><span class="wd">'+wd(k)+(r==='today'?' · 今天':'')+'</span><span class="dn">'+_kd.getDate()+'</span><span class="mo">'+(_kd.getMonth()+1)+'月</span><span class="st">'+s+'</span></button>';
 }
 st.innerHTML=sh;
