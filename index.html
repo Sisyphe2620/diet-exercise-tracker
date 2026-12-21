@@ -839,7 +839,7 @@ D[DEC[20]]={kcal:1748,pro:91,burn:0,proNote:'已记录',burnNote:'未记录',mea
 ['希腊酸奶','约 180 g（估算）',110,'≈17 g','脂肪 ≈0 g'],
 ['花生＋亚麻籽＋火麻籽仁＋可可碎','一小把＋撒料（估算）',170,'≈5 g','脂肪 ≈14 g']],sum:'晚餐合计约 280 kcal · 蛋白质约 22 g',foot:[]},
 ],sumRows:[['早餐','≈628 kcal · 蛋白质 ≈24 g'],['加餐','190 kcal · 蛋白质 ≈5 g'],['午餐','≈650 kcal · 蛋白质 ≈40 g'],['晚餐','≈280 kcal · 蛋白质 ≈22 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 1,748 kcal · 蛋白质约 91 g。']};
-D[DEC[21]]={kcal:1585,pro:112,burn:0,proNote:'已记录',burnNote:'未记录',meals:[
+D[DEC[21]]={kcal:1945,pro:144,burn:0,proNote:'已记录',burnNote:'未记录',meals:[
 {n:'午餐',en:'Lunch',desc:'沙拉＋牛油果＋米饭＋牛肉',kcal:915,chips:['蛋白质 ≈58 g'],tg:'约 915 kcal',items:[
 ['蔬菜沙拉','一碗（估算）',30,'≈1 g','脂肪 ≈0 g'],
 ['牛油果','半个（估算）',120,'≈1 g','脂肪 ≈11 g'],
@@ -849,7 +849,11 @@ D[DEC[21]]={kcal:1585,pro:112,burn:0,proNote:'已记录',burnNote:'未记录',me
 ['牛肉','2 块约 200 g（估算）',500,'≈50 g','脂肪 ≈32 g'],
 ['米饭','约 115 g（估算）',150,'≈4 g','脂肪 ≈0 g'],
 ['蔬菜沙拉','一些（估算）',20,'≈0 g','脂肪 ≈0 g']],sum:'晚餐合计约 670 kcal · 蛋白质约 54 g',foot:[]},
-],sumRows:[['午餐','≈915 kcal · 蛋白质 ≈58 g'],['晚餐','≈670 kcal · 蛋白质 ≈54 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 1,585 kcal · 蛋白质约 112 g。']};
+{n:'加餐',en:'Snack',desc:'香蕉＋苹果＋蛋白粉',kcal:360,chips:['蛋白质 ≈32 g'],tg:'约 360 kcal',items:[
+['香蕉','1 根（估算）',105,'≈1 g','脂肪 ≈0 g'],
+['苹果','1 个（估算）',95,'≈1 g','脂肪 ≈0 g'],
+['蛋白粉','1 勺（标签）',160,'≈30 g','脂肪 ≈2 g']],sum:'加餐合计约 360 kcal · 蛋白质约 32 g',foot:[]},
+],sumRows:[['午餐','≈915 kcal · 蛋白质 ≈58 g'],['晚餐','≈670 kcal · 蛋白质 ≈54 g'],['加餐','≈360 kcal · 蛋白质 ≈32 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 1,945 kcal · 蛋白质约 144 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
