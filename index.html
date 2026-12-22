@@ -512,6 +512,8 @@ function suppCard(s){
   if(s.notes) h+=s.notes.map(function(n,i){return '<p'+(i?'':' class="sumln"')+'>'+n+'</p>'}).join('');
   return h+'</details></article>';
 }
+function mealFat(m){var t=0,has=false;(m.items||[]).forEach(function(it){if(it[4]){var x=String(it[4]).match(/脂肪\s*≈?\s*([0-9.]+)/);if(x){t+=parseFloat(x[1]);has=true}}});return has?Math.round(t):null}
+function dayFat(d){var t=0,has=false;(d.meals||[]).forEach(function(m){var x=mealFat(m);if(x!==null){t+=x;has=true}});return has?t:null}
 function dietHTML(k){
   var d=D[k];
   if(!d){
@@ -520,8 +522,8 @@ function dietHTML(k){
   }
   var h=d.meals.map(function(m){return mealCard(m,d)}).join('');
   h+='<div class="total"><span class="l">当日合计<br><span style="font-weight:600;font-size:12px" class="mut">'+(d.status?d.status:'早餐＋午餐＋加餐＋晚餐')+'</span></span><span class="v">≈'+f(d.kcal)+'<small> kcal</small><br>≈'+d.pro+'<small> g 蛋白质</small></span></div>';
-  h+='<div class="card"><h3>全天小结</h3><div class="sumrow">'+d.sumRows.map(function(r){return '<b>'+r[0]+'</b><span>'+r[1]+'</span>'}).join('')+'</div><p class="foot">'+d.sumNote+'</p>';
-  if(d.review) h+='<details><summary><span class="o">全天点评 ▾</span><span class="c">收起 ▴</span></summary>'+d.review.map(function(p){return '<p>'+p+'</p>'}).join('')+'</details>';
+  var used={};h+='<div class="card"><h3>全天小结</h3><div class="sumrow">'+d.sumRows.map(function(r){var txt=r[1];if(txt.indexOf('脂肪')<0){var ms=d.meals.filter(function(m){return m.n===r[0]});var idx=used[r[0]]||0;used[r[0]]=idx+1;if(ms[idx]){var mf=mealFat(ms[idx]);if(mf!==null)txt+=' · 脂肪 ≈'+mf+' g'}}return '<b>'+r[0]+'</b><span>'+txt+'</span>'}).join('')+'</div><p class="foot">'+d.sumNote+'</p>';
+  if(d.review){var df=dayFat(d);h+='<details><summary><span class="o">全天点评 ▾</span><span class="c">收起 ▴</span></summary>'+d.review.map(function(p,i){if(i===d.review.length-1&&df!==null&&p.indexOf('脂肪约')<0&&p.indexOf('脂肪 ≈')<0)p=p.replace(/。$/,'')+' · 脂肪约 '+df+' g。';return '<p>'+p+'</p>'}).join('')+'</details>'}
   return h+'</div>';
 }
 function workHTML(k){
@@ -980,7 +982,7 @@ function renderM(){
   document.querySelector('.sheet').className='sheet '+(view==='diet'?'t-peach':'t-teal');document.getElementById('mtt').textContent=view==='diet'?'当日饮食统计':'当日运动统计';
   document.getElementById('mdt').innerHTML=lab(cur).replace(/(\d+)/g,'<span class="dg">$1</span>')+'<span class="wk">· '+wd(cur)+(r==='today'?' · 今天':'')+'</span>';
   var sub;
-  if(view==='diet') sub=d?'摄入 ≈'+f(d.kcal)+' kcal · 蛋白质 ≈'+d.pro+' 克':'摄入 — kcal · 蛋白质 未记录';
+  if(view==='diet'){var df2=d?dayFat(d):null;sub=d?'摄入 ≈'+f(d.kcal)+' kcal · 蛋白质 ≈'+d.pro+' 克'+(df2!==null?' · 脂肪 ≈'+df2+' 克':''):'摄入 — kcal · 蛋白质 未记录'}
   else sub=d&&d.work?'运动消耗 ≈'+d.work.total+' kcal · 共 '+d.work.items.length+' 项':'运动消耗 0 kcal · '+(r==='today'?'今日尚未记录运动':(r==='future'?'还没到这一天':'当日未记录运动'));
   document.getElementById('msb').textContent=sub;
   var b=document.getElementById('mb');b.innerHTML=view==='diet'?dietHTML(cur):workHTML(cur);b.scrollTop=0;
