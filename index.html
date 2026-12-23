@@ -861,7 +861,7 @@ D[DEC[21]]={kcal:2355,pro:183,burn:0,proNote:'已记录',burnNote:'未记录',me
 {n:'深夜加餐',en:'Late Snack',desc:'油焖大虾',kcal:270,chips:['蛋白质 ≈36 g'],tg:'约 270 kcal',items:[
 ['油焖大虾','6 个（估算）',270,'≈36 g','脂肪 ≈12 g']],sum:'深夜加餐合计约 270 kcal · 蛋白质约 36 g',foot:[]},
 ],sumRows:[['午餐','≈915 kcal · 蛋白质 ≈58 g'],['晚餐','≈670 kcal · 蛋白质 ≈54 g'],['加餐','≈360 kcal · 蛋白质 ≈32 g'],['晚加餐','≈140 kcal · 蛋白质 ≈3 g'],['深夜加餐','≈270 kcal · 蛋白质 ≈36 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 2,355 kcal · 蛋白质约 183 g。']};
-D[DEC[22]]={kcal:2010,pro:127,burn:0,proNote:'已记录',burnNote:'未记录',meals:[
+D[DEC[22]]={kcal:2170,pro:129,burn:0,proNote:'已记录',burnNote:'未记录',meals:[
 {n:'午餐',en:'Lunch',desc:'牛排＋油焖大虾＋素菜＋生蚝＋米饭＋猕猴桃',kcal:1120,chips:['蛋白质 ≈90 g'],tg:'约 1,120 kcal',items:[
 ['牛排','约 150 g（估算）',375,'≈38 g','脂肪 ≈24 g'],
 ['油焖大虾','6 个（估算）',270,'≈36 g','脂肪 ≈12 g'],
@@ -878,7 +878,9 @@ D[DEC[22]]={kcal:2010,pro:127,burn:0,proNote:'已记录',burnNote:'未记录',me
 {n:'加餐',en:'Snack',desc:'苹果＋香蕉',kcal:200,chips:['蛋白质 ≈2 g'],tg:'约 200 kcal',items:[
 ['苹果','1 个（估算）',95,'≈1 g','脂肪 ≈0 g'],
 ['香蕉','1 根（估算）',105,'≈1 g','脂肪 ≈0 g']],sum:'加餐合计约 200 kcal · 蛋白质约 2 g',foot:[]},
-],sumRows:[['午餐','≈1,120 kcal · 蛋白质 ≈90 g'],['晚餐','≈690 kcal · 蛋白质 ≈35 g'],['加餐','≈200 kcal · 蛋白质 ≈2 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 2,010 kcal · 蛋白质约 127 g。']};
+{n:'晚加餐',en:'Evening Snack',desc:'Wagon Wheels 巧克力饼',kcal:160,chips:['蛋白质 ≈2 g'],tg:'约 160 kcal',items:[
+['Wagon Wheels','1 个（估算）',160,'≈2 g','脂肪 ≈6 g']],sum:'晚加餐合计约 160 kcal · 蛋白质约 2 g',foot:[]},
+],sumRows:[['午餐','≈1,120 kcal · 蛋白质 ≈90 g'],['晚餐','≈690 kcal · 蛋白质 ≈35 g'],['加餐','≈200 kcal · 蛋白质 ≈2 g'],['晚加餐','≈160 kcal · 蛋白质 ≈2 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 2,170 kcal · 蛋白质约 129 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
