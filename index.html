@@ -911,7 +911,7 @@ D[DEC[23]]={kcal:2539,pro:157,burn:127,proNote:'已记录',burnNote:'跑步机 1
 ['巧克力甜甜圈','1 个（估算）',350,'≈5 g','脂肪 ≈20 g'],
 ['费列罗','1 颗（估算）',73,'≈1 g','脂肪 ≈5 g']],sum:'晚加餐合计约 423 kcal · 蛋白质约 6 g',foot:[]},
 {supp:1}],supp:{title:'保健品',en:'Supplements',desc:'共 4 种 · 各 1 颗',note:'热量约 0 kcal，不计入全天摄入。',items:[['氨基葡萄糖软骨素','500/400 mg · 1 颗',0],['维生素 D3','2,500 IU · 1 颗',0],['镁（双甘氨酸镁）','200 mg · 1 颗',0],['MultiVites 复合维生素软糖','1 颗',0]],alert:''},sumRows:[['早餐','≈190 kcal · 蛋白质 ≈15 g'],['午餐','≈609 kcal · 蛋白质 ≈63 g'],['晚餐','≈829 kcal · 蛋白质 ≈67 g'],['加餐','≈488 kcal · 蛋白质 ≈6 g'],['晚加餐','≈423 kcal · 蛋白质 ≈6 g'],['全天目标','约 1,860 kcal · 蛋白质 115–140 g']],sumNote:'',review:['已记录约 2,539 kcal · 蛋白质约 157 g，跑步机消耗 127 千卡。']};
-D[DEC[24]]={kcal:1162,pro:89,burn:0,proNote:'已记录',burnNote:'暂未记录运动',meals:[
+D[DEC[24]]={kcal:1542,pro:94,burn:0,proNote:'已记录',burnNote:'暂未记录运动',meals:[
 {n:'早餐',en:'Breakfast',desc:'鸡蛋＋去皮鸡腿＋米饭＋面包＋核桃＋菠菜＋泡菜＋牛奶咖啡＋鸡蛋＋黑巧克力',kcal:1162,chips:['蛋白质 ≈89 g'],tg:'约 1,162 kcal',items:[
 ['鸡蛋','1 个（估算）',70,'≈6 g','脂肪 ≈5 g'],
 ['去皮鸡腿','3 个（没吃皮，估算）',399,'≈54 g','脂肪 ≈15 g'],
@@ -923,7 +923,9 @@ D[DEC[24]]={kcal:1162,pro:89,burn:0,proNote:'已记录',burnNote:'暂未记录�
 ['无乳糖牛奶咖啡','约 2/3 杯牛奶＋咖啡粉（估算）',120,'≈9 g','脂肪 ≈5 g'],
 ['鸡蛋','1 个（估算）',70,'≈6 g','脂肪 ≈5 g'],
 ['黑巧克力','1 块（估算）',60,'≈1 g','脂肪 ≈4 g']],sum:'早餐合计约 1,162 kcal · 蛋白质约 89 g',foot:[]},
-{supp:1}],supp:{title:'保健品',en:'Supplements',desc:'共 3 种 · 各 1 颗',note:'热量约 0 kcal，不计入全天摄入。',items:[['B100 复合维生素 B','1 颗',0],['Omega-3 鱼油','1300 mg · 1 颗',0],['MultiVites 复合维生素软糖','1 颗',0]],alert:''},sumRows:[['早餐','≈1,162 kcal · 蛋白质 ≈89 g'],['全天目标','约 1,860 kcal']],sumNote:'早餐为估算。',review:['已记录约 1,162 kcal · 蛋白质约 89 g。']};
+{n:'加餐',en:'Snack',desc:'椰丝巧克力甜甜圈',kcal:380,chips:['蛋白质 ≈5 g'],tg:'约 380 kcal',items:[
+['椰丝巧克力甜甜圈','1 个（估算）',380,'≈5 g','脂肪 ≈22 g']],sum:'加餐合计约 380 kcal · 蛋白质约 5 g',foot:[]},
+{supp:1}],supp:{title:'保健品',en:'Supplements',desc:'共 3 种 · 各 1 颗',note:'热量约 0 kcal，不计入全天摄入。',items:[['B100 复合维生素 B','1 颗',0],['Omega-3 鱼油','1300 mg · 1 颗',0],['MultiVites 复合维生素软糖','1 颗',0]],alert:''},sumRows:[['早餐','≈1,162 kcal · 蛋白质 ≈89 g'],['加餐','≈380 kcal · 蛋白质 ≈5 g'],['全天目标','约 1,860 kcal']],sumNote:'早餐为估算。',review:['已记录约 1,542 kcal · 蛋白质约 94 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
