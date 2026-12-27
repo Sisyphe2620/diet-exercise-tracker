@@ -937,7 +937,7 @@ D[DEC[24]]={kcal:2529,pro:140,burn:0,proNote:'已记录',burnNote:'暂未记录�
 ['荷包蛋','1 个（估算）',90,'≈6 g','脂肪 ≈7 g'],
 ['火锅羊肉卷','一半约 150 g（估算）',280,'≈21 g','脂肪 ≈20 g']],sum:'晚餐合计约 595 kcal · 蛋白质约 34 g',foot:[]},
 {supp:1}],supp:{title:'保健品',en:'Supplements',desc:'共 3 种 · 各 1 颗',note:'热量约 0 kcal，不计入全天摄入。',items:[['B100 复合维生素 B','1 颗',0],['Omega-3 鱼油','1300 mg · 1 颗',0],['MultiVites 复合维生素软糖','1 颗',0]],alert:''},sumRows:[['早餐','≈1,162 kcal · 蛋白质 ≈89 g'],['加餐','≈450 kcal · 蛋白质 ≈6 g'],['下午加餐','≈322 kcal · 蛋白质 ≈11 g'],['晚餐','≈595 kcal · 蛋白质 ≈34 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 2,529 kcal · 蛋白质约 140 g。']};
-D[DEC[26]]={kcal:1867,pro:105,burn:0,proNote:'蛋白质约 104 g',burnNote:'未记录',meals:[
+D[DEC[26]]={kcal:2517,pro:151,burn:0,proNote:'蛋白质约 104 g',burnNote:'未记录',meals:[
 {n:'午餐',en:'Lunch',desc:'酱牛肉＋春卷＋葱油饼＋培根卷辣椒＋牛奶咖啡＋费列罗',kcal:1783,chips:['蛋白质 ≈104 g'],tg:'约 1,783 kcal',items:[
 ['酱牛肉','3 大片约 300 g（估算）',750,'≈75 g','脂肪 ≈45 g'],
 ['春卷','2 个（估算）',300,'≈6 g','脂肪 ≈15 g'],
@@ -946,8 +946,12 @@ D[DEC[26]]={kcal:1867,pro:105,burn:0,proNote:'蛋白质约 104 g',burnNote:'未�
 ['无乳糖牛奶咖啡','一杯约 350 ml（估算）',180,'≈10 g','脂肪 ≈7 g'],
 ['费列罗','1 颗（估算）',73,'≈1 g','脂肪 ≈5 g']],sum:'午餐合计约 1,783 kcal · 蛋白质约 104 g',foot:[]},
 {n:'加餐',en:'Snack',desc:'香蕉五分之四根',kcal:84,chips:['蛋白质 ≈1 g'],tg:'约 84 kcal',items:[
-['香蕉','五分之四根（估算）',84,'≈1 g','脂肪 ≈0 g']],sum:'加餐合计约 84 kcal · 蛋白质约 1 g',foot:[]}],
-sumRows:[['午餐','≈1,783 kcal · 蛋白质 ≈104 g'],['加餐','≈84 kcal · 蛋白质 ≈1 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 1,867 kcal · 蛋白质约 105 g。']};
+['香蕉','五分之四根（估算）',84,'≈1 g','脂肪 ≈0 g']],sum:'加餐合计约 84 kcal · 蛋白质约 1 g',foot:[]},
+{n:'晚餐',en:'Dinner',desc:'牛肉面',kcal:650,chips:['蛋白质 ≈46 g'],tg:'约 650 kcal',items:[
+['酱牛肉','一大块约 160 g（估算）',400,'≈40 g','脂肪 ≈24 g'],
+['米粉','一碗（估算）',200,'≈4 g','脂肪 ≈1 g'],
+['汤＋香菜葱花','（估算）',50,'≈2 g','脂肪 ≈3 g']],sum:'晚餐合计约 650 kcal · 蛋白质约 46 g',foot:[]}],
+sumRows:[['午餐','≈1,783 kcal · 蛋白质 ≈104 g'],['加餐','≈84 kcal · 蛋白质 ≈1 g'],['晚餐','≈650 kcal · 蛋白质 ≈46 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 2,517 kcal · 蛋白质约 151 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
