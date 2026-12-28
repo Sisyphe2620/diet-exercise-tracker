@@ -967,7 +967,7 @@ D[DEC[27]]={kcal:2025,pro:116,burn:242,proNote:'蛋白质约 116 g',burnNote:'�
 ['大虾','2 只（估算）',90,'≈18 g','脂肪 ≈2 g'],
 ['番茄葱花汤底','（估算）',40,'≈1 g','脂肪 ≈2 g']],sum:'晚餐合计约 780 kcal · 蛋白质约 53 g',foot:[]}],
 sumRows:[['早餐','≈315 kcal · 蛋白质 ≈16 g'],['午餐','≈930 kcal · 蛋白质 ≈47 g'],['晚餐','≈780 kcal · 蛋白质 ≈53 g'],['运动消耗','跑步机 242 kcal'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['全天约 2,025 kcal · 蛋白质约 116 g；跑步机消耗 242 kcal，净摄入约 1,783 kcal。']};
-D[DEC[28]]={kcal:2006,pro:131,burn:0,proNote:'蛋白质约 131 g',burnNote:'未记录',meals:[
+D[DEC[28]]={kcal:2086,pro:132,burn:0,proNote:'蛋白质约 132 g',burnNote:'未记录',meals:[
 {n:'早餐',en:'Breakfast',desc:'吐司煎蛋＋香蕉奇异果＋巧克力奶（待确认）',kcal:731,chips:['蛋白质 ≈31 g'],tg:'约 731 kcal',items:[
 ['全麦吐司','2 片（估算）',220,'≈8 g','脂肪 ≈3 g'],
 ['煎蛋','2 个＋番茄酱（估算）',150,'≈12 g','脂肪 ≈10 g'],
@@ -977,8 +977,10 @@ D[DEC[28]]={kcal:2006,pro:131,burn:0,proNote:'蛋白质约 131 g',burnNote:'未�
 {n:'午餐',en:'Lunch',desc:'Jollibee 炸鸡（不辣）＋冰红茶',kcal:1275,chips:['蛋白质 ≈100 g'],tg:'约 1,275 kcal',items:[
 ['炸鸡腿','4 个（估算）',840,'≈64 g','脂肪 ≈48 g'],
 ['炸鸡胸','1 块（估算）',380,'≈36 g','脂肪 ≈20 g'],
-['冰红茶','约四分之一杯（估算）',55,'≈0 g','脂肪 ≈0 g']],sum:'午餐合计约 1,275 kcal · 蛋白质约 100 g',foot:[]}],
-sumRows:[['早餐','≈731 kcal · 蛋白质 ≈31 g'],['午餐','≈1,275 kcal · 蛋白质 ≈100 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算，早餐饮品待确认。',review:['已记录约 2,006 kcal · 蛋白质约 131 g。']};
+['冰红茶','约四分之一杯（估算）',55,'≈0 g','脂肪 ≈0 g']],sum:'午餐合计约 1,275 kcal · 蛋白质约 100 g',foot:[]},
+{n:'加餐',en:'Snack',desc:'香蕉四分之三',kcal:80,chips:['蛋白质 ≈1 g'],tg:'约 80 kcal',items:[
+['香蕉','四分之三根（估算）',80,'≈1 g','脂肪 ≈0 g']],sum:'加餐合计约 80 kcal · 蛋白质约 1 g',foot:[]}],
+sumRows:[['早餐','≈731 kcal · 蛋白质 ≈31 g'],['午餐','≈1,275 kcal · 蛋白质 ≈100 g'],['加餐','≈80 kcal · 蛋白质 ≈1 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算，早餐饮品待确认。',review:['已记录约 2,086 kcal · 蛋白质约 132 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
