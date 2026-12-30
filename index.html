@@ -1010,7 +1010,9 @@ D[DEC[30]]={kcal:731,pro:29,burn:0,proNote:'蛋白质约 29 g',burnNote:'未记�
 ['水煮蛋','2 个（估算）',140,'≈12 g','脂肪 ≈10 g']],sum:'早餐合计约 576 kcal · 蛋白质约 29 g',foot:[]},
 {n:'加餐',en:'Snack',desc:'苹果一个＋巧克力一小块',kcal:155,chips:['蛋白质 ≈0 g'],tg:'约 155 kcal',items:[
 ['苹果','一个（估算）',95,'≈0 g','脂肪 ≈0 g'],
-['巧克力','一小块（估算）',60,'≈0 g','脂肪 ≈4 g']],sum:'加餐合计约 155 kcal',foot:[]}],
+['巧克力','一小块（估算）',60,'≈0 g','脂肪 ≈4 g']],sum:'加餐合计约 155 kcal',foot:[]},{supp:1}],
+supp:{title:'保健品',en:'Supplements · 各 1 颗',desc:'共 4 种',note:'热量约 0 kcal，不计入全天摄入。',
+items:[['Vitafusion MultiVites 复合维生素软糖','1 颗',0],['氨基葡萄糖＋软骨素','500/400 mg',0],['Jamieson B100 复合维生素 B','1 片',0],['Kirkland Omega-3 鱼油','1,300 mg（EPA 450 · DHA 300）',0]]},
 sumRows:[['早餐','≈576 kcal · 蛋白质 ≈29 g'],['加餐','≈155 kcal'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 731 kcal · 蛋白质约 29 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
