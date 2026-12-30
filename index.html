@@ -985,14 +985,15 @@ D[DEC[28]]={kcal:2866,pro:176,burn:0,proNote:'蛋白质约 176 g',burnNote:'未�
 ['牛肉片','约 120 g（估算）',300,'≈30 g','脂肪 ≈18 g'],
 ['番茄葱花辣椒汤底','（估算）',80,'≈2 g','脂肪 ≈5 g']],sum:'晚餐合计约 780 kcal · 蛋白质约 44 g',foot:[]}],
 sumRows:[['早餐','≈731 kcal · 蛋白质 ≈31 g'],['午餐','≈1,275 kcal · 蛋白质 ≈100 g'],['加餐','≈80 kcal · 蛋白质 ≈1 g'],['晚餐','≈780 kcal · 蛋白质 ≈44 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算，早餐饮品待确认。',review:['全天约 2,866 kcal · 蛋白质约 176 g。']};
-D[DEC[29]]={kcal:2045,pro:135,burn:0,proNote:'蛋白质约 135 g',burnNote:'未记录',meals:[
+D[DEC[29]]={kcal:2339,pro:139,burn:0,proNote:'蛋白质约 139 g',burnNote:'未记录',meals:[
 {n:'午餐',en:'Lunch',desc:'蒸蛋＋海苔拌饭＋紫甘蓝红烧鸡翅根',kcal:825,chips:['蛋白质 ≈53 g'],tg:'约 825 kcal',items:[
 ['蒸蛋','3 个鸡蛋（估算）',210,'≈18 g','脂肪 ≈15 g'],
 ['海苔拌饭','一小碗约 200 g（估算）',265,'≈6 g','脂肪 ≈3 g'],
 ['红烧鸡翅根','3 个（估算）',270,'≈27 g','脂肪 ≈18 g'],
 ['紫甘蓝','一盘（估算）',80,'≈2 g','脂肪 ≈4 g']],sum:'午餐合计约 825 kcal · 蛋白质约 53 g',foot:[]},
-{n:'加餐',en:'Snack',desc:'蛋糕一块',kcal:180,chips:['蛋白质 ≈3 g'],tg:'约 180 kcal',items:[
-['蛋糕','一块（估算）',180,'≈3 g','脂肪 ≈8 g']],sum:'加餐合计约 180 kcal · 蛋白质约 3 g',foot:[]},
+{n:'加餐',en:'Snack',desc:'蛋糕两块＋Biscoff饼干3块',kcal:474,chips:['蛋白质 ≈7 g'],tg:'约 474 kcal',items:[
+['蛋糕','两块（估算）',360,'≈6 g','脂肪 ≈16 g'],
+['Biscoff 饼干','3 块（估算）',114,'≈1 g','脂肪 ≈5 g']],sum:'加餐合计约 474 kcal · 蛋白质约 7 g',foot:[]},
 {n:'晚餐',en:'Dinner',desc:'海苔拌饭＋番茄白菜蛋汤一半＋油焖大虾4只＋酱牛肉',kcal:1040,chips:['蛋白质 ≈79 g'],tg:'约 1,040 kcal',items:[
 ['海苔拌饭','一碗约 250 g（估算）',330,'≈7 g','脂肪 ≈5 g'],
 ['番茄白菜蛋汤','吃了半锅，含鸡蛋约 1 个（整锅放了 2 个蛋，估算）',130,'≈8 g','脂肪 ≈6 g'],
@@ -1000,7 +1001,7 @@ D[DEC[29]]={kcal:2045,pro:135,burn:0,proNote:'蛋白质约 135 g',burnNote:'未�
 ['酱牛肉','7–8 片约 160 g（估算）',400,'≈40 g','脂肪 ≈24 g']],sum:'晚餐合计约 1,040 kcal · 蛋白质约 79 g',foot:[]},{supp:1}],
 supp:{title:'保健品',en:'Supplements · 各 1 颗',desc:'共 5 种',note:'热量约 0 kcal，不计入全天摄入。',
 items:[['Ubiquinol 辅酶 Q10','100 mg',0],['Kirkland Omega-3 鱼油','1,300 mg（EPA 450 · DHA 300）',0],['Jamieson 维生素 D3','2,500 IU',0],['Vitafusion MultiVites 复合维生素软糖','1 颗',0],['锌','1 颗',0]]},
-sumRows:[['午餐','≈825 kcal · 蛋白质 ≈53 g'],['加餐','≈180 kcal · 蛋白质 ≈3 g'],['晚餐','≈1,040 kcal · 蛋白质 ≈79 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算，早餐未记录。',review:['已记录约 2,045 kcal · 蛋白质约 135 g。']};
+sumRows:[['午餐','≈825 kcal · 蛋白质 ≈53 g'],['加餐','≈474 kcal · 蛋白质 ≈7 g'],['晚餐','≈1,040 kcal · 蛋白质 ≈79 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算，早餐未记录。',review:['已记录约 2,339 kcal · 蛋白质约 139 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
