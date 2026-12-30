@@ -1002,6 +1002,13 @@ D[DEC[29]]={kcal:2339,pro:139,burn:0,proNote:'蛋白质约 139 g',burnNote:'未�
 supp:{title:'保健品',en:'Supplements · 各 1 颗',desc:'共 5 种',note:'热量约 0 kcal，不计入全天摄入。',
 items:[['Ubiquinol 辅酶 Q10','100 mg',0],['Kirkland Omega-3 鱼油','1,300 mg（EPA 450 · DHA 300）',0],['Jamieson 维生素 D3','2,500 IU',0],['Vitafusion MultiVites 复合维生素软糖','1 颗',0],['锌','1 颗',0]]},
 sumRows:[['午餐','≈825 kcal · 蛋白质 ≈53 g'],['加餐','≈474 kcal · 蛋白质 ≈7 g'],['晚餐','≈1,040 kcal · 蛋白质 ≈79 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算，早餐未记录。',review:['已记录约 2,339 kcal · 蛋白质约 139 g。']};
+D[DEC[30]]={kcal:576,pro:29,burn:0,proNote:'蛋白质约 29 g',burnNote:'未记录',meals:[
+{n:'早餐',en:'Breakfast',desc:'蛋糕＋Biscoff饼干＋牛奶咖啡＋水煮蛋2个',kcal:576,chips:['蛋白质 ≈29 g'],tg:'约 576 kcal',items:[
+['蛋糕','一块（估算）',180,'≈3 g','脂肪 ≈8 g'],
+['Biscoff 饼干','2 块（估算）',76,'≈1 g','脂肪 ≈3 g'],
+['无乳糖牛奶咖啡','一杯（估算）',180,'≈13 g','脂肪 ≈7 g'],
+['水煮蛋','2 个（估算）',140,'≈12 g','脂肪 ≈10 g']],sum:'早餐合计约 576 kcal · 蛋白质约 29 g',foot:[]}],
+sumRows:[['早餐','≈576 kcal · 蛋白质 ≈29 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 576 kcal · 蛋白质约 29 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
