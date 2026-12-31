@@ -1027,7 +1027,9 @@ D[DEC[31]]={kcal:1095,pro:64,burn:0,proNote:'蛋白质约 64 g',burnNote:'未记
 ['米饭','一碗约 250 g（估算）',330,'≈7 g','脂肪 ≈1 g'],
 ['牛腱子肉','约 150 g（估算）',340,'≈42 g','脂肪 ≈14 g'],
 ['红烧鸡翅','1 个（估算）',120,'≈10 g','脂肪 ≈8 g'],
-['海苔拌饭','小碗约 150 g（估算）',200,'≈4 g','脂肪 ≈3 g']],sum:'午餐合计约 990 kcal · 蛋白质约 63 g',foot:[]}],
+['海苔拌饭','小碗约 150 g（估算）',200,'≈4 g','脂肪 ≈3 g']],sum:'午餐合计约 990 kcal · 蛋白质约 63 g',foot:[]},{supp:1}],
+supp:{title:'保健品',en:'Supplements · 各 1 片',desc:'共 6 种',note:'热量约 0 kcal，不计入全天摄入。',
+items:[['Vitafusion MultiVites 复合维生素软糖','1 颗',0],['Jamieson D3','2,500 IU',0],['甘氨酸镁','200 mg',0],['Ubiquinol CoQ10','100 mg',0],['Kirkland Omega-3 鱼油','1,300 mg（EPA 450 · DHA 300）',0],['锌','1 颗',0]]},
 sumRows:[['加餐','≈105 kcal · 蛋白质 ≈1 g'],['午餐','≈990 kcal · 蛋白质 ≈63 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 1,095 kcal · 蛋白质约 64 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
