@@ -1031,6 +1031,12 @@ D[DEC[31]]={kcal:1095,pro:64,burn:0,proNote:'蛋白质约 64 g',burnNote:'未记
 supp:{title:'保健品',en:'Supplements · 各 1 片',desc:'共 6 种',note:'热量约 0 kcal，不计入全天摄入。',
 items:[['Vitafusion MultiVites 复合维生素软糖','1 颗',0],['Jamieson D3','2,500 IU',0],['甘氨酸镁','200 mg',0],['Ubiquinol CoQ10','100 mg',0],['Kirkland Omega-3 鱼油','1,300 mg（EPA 450 · DHA 300）',0],['锌','1 颗',0]]},
 sumRows:[['加餐','≈105 kcal · 蛋白质 ≈1 g'],['午餐','≈990 kcal · 蛋白质 ≈63 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 1,095 kcal · 蛋白质约 64 g。']};
+D[DK(2027,1,1)]={kcal:1050,pro:78,burn:0,proNote:'蛋白质约 78 g',burnNote:'未记录',meals:[
+{n:'午餐',en:'Lunch',desc:'牛肉葱油拌面＋红烧鸡腿 3 个',kcal:1050,chips:['蛋白质 ≈78 g'],tg:'约 1050 kcal',items:[
+['粗面条','一碗约 300 g（估算）',500,'≈12 g','脂肪 ≈12 g'],
+['牛肉','2 片（估算）',100,'≈12 g','脂肪 ≈6 g'],
+['红烧鸡腿','3 个带皮（估算）',450,'≈54 g','脂肪 ≈27 g']],sum:'午餐合计约 1050 kcal · 蛋白质约 78 g',foot:[]}],
+sumRows:[['午餐','≈1050 kcal · 蛋白质 ≈78 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 1,050 kcal · 蛋白质约 78 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
