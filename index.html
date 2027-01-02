@@ -1044,6 +1044,13 @@ D[DK(2027,1,1)]={kcal:1959,pro:160,burn:559,proNote:'蛋白质约 160 g',burnNot
 ['鸡蛋','1.5 个（估算）',105,'≈9 g','脂肪 ≈7 g'],
 ['汤底油葱','（估算）',30,'≈0 g','脂肪 ≈3 g']],sum:'晚餐合计约 485 kcal · 蛋白质约 15 g',foot:[]}],
 sumRows:[['午餐','≈1050 kcal · 蛋白质 ≈78 g'],['加餐','≈424 kcal · 蛋白质 ≈67 g'],['晚餐','≈485 kcal · 蛋白质 ≈15 g'],['运动消耗','≈559 kcal（跑步机 239 ＋ 力量训练估算 320）'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 1,959 kcal · 蛋白质约 160 g，运动消耗约 559 kcal，净摄入约 1,400 kcal。']};
+D[DK(2027,1,2)]={kcal:516,pro:70,burn:0,proNote:'蛋白质约 70 g',burnNote:'未记录',meals:[
+{n:'早餐',en:'Breakfast',desc:'牛奶豆浆咖啡＋蛋白粉 2 勺＋Biscoff 饼干 2 块',kcal:516,chips:['蛋白质 ≈70 g'],tg:'约 516 kcal',items:[
+['牛奶','半杯约 125 ml（估算）',65,'≈5 g','脂肪 ≈3 g'],
+['豆浆','半杯约 125 ml（估算）',55,'≈4 g','脂肪 ≈2 g'],
+['蛋白粉','2 勺（按标签估算）',320,'≈60 g','脂肪 ≈4 g'],
+['Biscoff 饼干','2 块（估算）',76,'≈1 g','脂肪 ≈4 g']],sum:'早餐合计约 516 kcal · 蛋白质约 70 g',foot:[]}],
+sumRows:[['早餐','≈516 kcal · 蛋白质 ≈70 g'],['全天目标','约 1,860 kcal']],sumNote:'均为估算。',review:['已记录约 516 kcal · 蛋白质约 70 g。']};
 var recorded=Object.keys(D).sort();
 var sel=D[TODAY]?TODAY:(recorded.filter(function(k){return k<=TODAY}).pop()||recorded[recorded.length-1]);
 var td=parse(TODAY);
